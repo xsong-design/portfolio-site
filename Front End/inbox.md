@@ -2,6 +2,11 @@
 
 Append-only. Newest at the top. Filled by the Orchestrator from Xiao's feedback.
 
+## 2026-12-09 — Password snowbird
+Xiao: one last change before pushing. Change the case study passwords to something more fun: snowbird.
+
+Brief: `Orchestrator/briefs/2026-12-09-password-snowbird.md`
+
 ## 2026-12-09 — Case study coming
 Xiao: “coming” is unclear. Add “case study coming.”
 

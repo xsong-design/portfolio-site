@@ -15,6 +15,11 @@ Each entry follows this structure:
 
 ## Decisions
 
+### 2026-12-09 — The case password is snowbird
+- **Decision:** Case studies open with the password `snowbird`. `design 2026` no longer works.
+- **Context:** Xiao wanted a more fun password before the launch push.
+- **Owner:** Xiao
+
 ### 2026-12-09 — The three case studies are live
 - **Decision:** Production shows the featured case studies instead of the coming-soon work section. About stays hidden. Liquidity still waits on its Friday countdown.
 - **Context:** Xiao wanted the three case studies they have been working on published.

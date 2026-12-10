@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { LIQUIDITY_PREMIERE_AT } from "@/lib/premiere";
 
 const KEY = "work-access";
-const PASSWORD = "design 2026";
+const PASSWORD = "snowbird";
 
 const boot = `try{if(sessionStorage.getItem("${KEY}")==="1")document.documentElement.dataset.workOpen="1"}catch(e){}`;
 
