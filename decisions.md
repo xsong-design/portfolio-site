@@ -15,6 +15,11 @@ Each entry follows this structure:
 
 ## Decisions
 
+### 2026-12-09 — The three case studies are live
+- **Decision:** Production shows the featured case studies instead of the coming-soon work section. About stays hidden. Liquidity still waits on its Friday countdown.
+- **Context:** Xiao wanted the three case studies they have been working on published.
+- **Owner:** Xiao
+
 ### 2026-12-09 — The countdown says case study coming
 - **Decision:** The Liquidity countdown is labeled “Case study coming,” on the homepage and in the case study.
 - **Context:** Xiao said “coming” alone was unclear, and asked to add “case study coming.”
