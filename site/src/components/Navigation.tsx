@@ -3,16 +3,17 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { launch } from "@/lib/launch";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const NAV_ITEMS = [
-  ...(!launch.hideWork ? [{ href: "/work", label: "work" }] : []),
   ...(!launch.hideAbout ? [{ href: "/about", label: "about" }] : []),
   { href: "/contact", label: "contact" },
 ];
+
+const PHONE_LINKS = [...NAV_ITEMS, { href: "/resume", label: "resume" }];
 
 function NavLink({
   href,
@@ -69,24 +70,8 @@ function NavLink({
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const prefersReduced = useReducedMotion();
   const pathname = usePathname();
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -105,7 +90,7 @@ export default function Navigation() {
         initial={prefersReduced ? { y: 0 } : { y: "-100%" }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-        className={`no-print fixed top-0 left-0 right-0 z-40 flex items-center justify-between py-[18px] page-pad backdrop-blur-[16px] ${
+        className={`no-print fixed top-0 left-0 right-0 z-40 flex items-center justify-between page-pad pb-[18px] pt-[max(18px,env(safe-area-inset-top))] backdrop-blur-[16px] ${
           scrolled
             ? "bg-bg/[0.92] shadow-[0_1px_0_var(--color-border)]"
             : "bg-bg/80"
@@ -131,71 +116,39 @@ export default function Navigation() {
             resume ↓
           </NavLink>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          className="sm:hidden flex flex-col gap-[6px] w-6 justify-center"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
-          <motion.span
-            className="block w-full h-[1.5px] bg-text origin-center"
-            animate={
-              menuOpen ? { rotate: 45, y: 7.5 } : { rotate: 0, y: 0 }
-            }
-            transition={{ duration: 0.3, ease: EASE }}
-          />
-          <motion.span
-            className="block w-full h-[1.5px] bg-text"
-            animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.2 }}
-          />
-          <motion.span
-            className="block w-full h-[1.5px] bg-text origin-center"
-            animate={
-              menuOpen ? { rotate: -45, y: -7.5 } : { rotate: 0, y: 0 }
-            }
-            transition={{ duration: 0.3, ease: EASE }}
-          />
-        </button>
       </motion.nav>
 
-      {/* Mobile overlay */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-30 bg-bg/95 backdrop-blur-lg flex flex-col items-center justify-center gap-10"
-          >
-            {[...NAV_ITEMS, { href: "/resume", label: "resume" }].map(
-              (item, i) => (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: 0.1 + i * 0.05,
-                    duration: 0.4,
-                    ease: EASE,
-                  }}
+      <nav
+        aria-label="Sections"
+        className="phone-bar no-print fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-[16px] sm:hidden"
+      >
+        <ul
+          className="grid"
+          style={{ gridTemplateColumns: `repeat(${PHONE_LINKS.length}, minmax(0, 1fr))` }}
+        >
+          {PHONE_LINKS.map((item) => {
+            const on =
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={on ? "page" : undefined}
+                  className={`relative flex h-14 items-center justify-center font-mono text-[0.625rem] font-medium tracking-[0.14em] uppercase ${
+                    on ? "text-accent-text" : "text-text-muted"
+                  }`}
                 >
-                  <Link
-                    href={item.href}
-                    className="font-display text-4xl font-bold text-text hover:text-accent transition-colors duration-300"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                </motion.div>
-              )
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  <span
+                    aria-hidden
+                    className={`absolute top-0 h-px w-6 ${on ? "bg-accent" : "bg-transparent"}`}
+                  />
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </>
   );
 }

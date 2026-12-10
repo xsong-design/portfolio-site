@@ -29,6 +29,7 @@
 @layer base {
   :root {
     --page-pad: clamp(1.25rem, 5vw, 4rem);
+    --case-column: calc(60rem + 2 * var(--page-pad));
   }
 
   body {
@@ -72,6 +73,102 @@
 @utility page-pad {
   padding-left: var(--page-pad);
   padding-right: var(--page-pad);
+}
+
+@utility case-measure {
+  width: min(100%, var(--case-column));
+  margin-inline: auto;
+}
+
+/* Phone hero: two lines, no callout gutters. Desktop gutters return at 640px. */
+.hero-frame {
+  width: 100%;
+  font-size: clamp(4.25rem, 22vw, 6.5rem);
+  padding: 0;
+}
+
+@media (max-width: 639px) {
+  body {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+
+  [data-hero] {
+    min-height: 100svh;
+    padding-top: 5.75rem;
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  .phone-reel {
+    scrollbar-width: none;
+  }
+
+  .phone-reel::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-frame {
+    width: auto;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    padding-top: 4.5rem;
+    padding-bottom: 5rem;
+    padding-left: clamp(2rem, 6vw, 4rem);
+    padding-right: clamp(6rem, 14vw, 10rem);
+  }
+}
+
+/* Flowing project picture. Bleeds the right pad on a phone; desktop stage sizes from 768px. */
+.stage-image {
+  position: relative;
+  z-index: 10;
+  height: min(46svh, 20rem);
+  width: calc(100% + var(--page-pad));
+  margin-right: calc(var(--page-pad) * -1);
+}
+
+.stage-sage {
+  position: absolute;
+  z-index: 0;
+  bottom: -0.5rem;
+  left: -0.75rem;
+  height: 2.5rem;
+  width: 4rem;
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+@media (min-width: 640px) {
+  .stage-image {
+    margin-right: 0;
+    margin-left: -2rem;
+    height: 18rem;
+    width: calc(100% + 2rem);
+  }
+
+  .stage-sage {
+    bottom: -0.75rem;
+    left: -1rem;
+    height: 4rem;
+    width: 7rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .stage-image {
+    margin-left: -2.5rem;
+    height: min(80svh, calc(100svh - 6.5rem));
+    width: calc(100% + 2.5rem);
+  }
+}
+
+@media (max-width: 1023px) {
+  .resume-body p {
+    padding-left: 0.85rem;
+  }
+
+  .resume-tick {
+    left: 0;
+  }
 }
 
 @utility ease-smooth {

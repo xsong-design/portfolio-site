@@ -3,6 +3,9 @@
 import { Fragment, useRef, useCallback } from "react";
 import Link from "next/link";
 import ScrollReveal from "./ScrollReveal";
+import { screenFor } from "@/components/CaseFacts";
+import { PremiereCountdown } from "@/components/PasswordGate";
+import { ScreenStage } from "@/components/VisualStage";
 import type { Project } from "@/lib/projects";
 
 interface ProjectCardProps {
@@ -47,11 +50,12 @@ export default function ProjectCard({
   }, []);
 
   const indexStr = String(index).padStart(2, "0");
+  const screen = screenFor(project.slug);
 
   return (
     <ScrollReveal delay={delay} className={isOffset ? "lg:mt-40" : ""}>
       <Link
-        href={`/work/${project.slug}`}
+        href={`/work/${project.slug}#from=work`}
         className="group block relative"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -76,6 +80,18 @@ export default function ProjectCard({
                   "transform 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.6s cubic-bezier(0.16,1,0.3,1)",
               }}
             >
+              {screen ? (
+                <div className="absolute inset-0 transition-transform duration-700 ease-smooth group-hover:scale-[1.03]">
+                  <ScreenStage
+                    src={screen.src}
+                    alt={screen.alt}
+                    phone={screen.phone}
+                    phones={screen.phones}
+                    aside={screen.aside}
+                    flush
+                  />
+                </div>
+              ) : (
               <div
                 className="absolute inset-0 flex items-center justify-center overflow-hidden group-hover:scale-[1.04]"
                 style={{
@@ -93,6 +109,7 @@ export default function ProjectCard({
                   ))}
                 </span>
               </div>
+              )}
             </div>
 
             {showAccentRect && (
@@ -119,9 +136,20 @@ export default function ProjectCard({
                   }}
                 />
               </h3>
+              {project.premiere ? <PremiereCountdown className="mt-3" /> : null}
               <p className="mt-[0.625rem] text-sm leading-[1.55] text-text-secondary">
-                {project.description}
+                {project.cardSummary ?? project.description}
               </p>
+              {project.metric ? (
+                <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="font-display text-[1.25rem] font-semibold leading-none tracking-[-0.02em] text-accent-text">
+                    {project.metric.value}
+                  </span>
+                  <span className="text-sm leading-snug text-text-secondary">
+                    {project.metric.label}
+                  </span>
+                </p>
+              ) : null}
             </div>
             <span className="font-mono text-[0.5625rem] font-medium tracking-[0.15em] uppercase text-text-muted whitespace-nowrap mt-1 transition-colors duration-300 group-hover:text-accent-text">
               {project.company} &middot; {project.year}

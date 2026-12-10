@@ -1,11 +1,16 @@
 ---
 title: "Marketing Message Liquidity"
-subtitle: "Integrating marketing messages into ads creation so Meta’s optimizations could acquire and retain under one budget"
+subtitle: "Integrating marketing messages into Ads Manager and ads creation, so more strategies can run on one budget"
 description: "I was a senior designer on the end-to-end with a Design Lead, then led budget comprehension and reporting after testing showed advertisers did not understand a shared, optimized budget."
 company: "Meta"
 year: "2022–2024"
-role: "Senior Product Designer — e2e with Design Lead; then budget comprehension and reporting"
-team: "Marketing Messages, with a Design Lead; later the ads reporting and metrics teams"
+role: "Senior Product Designer"
+roleDetails:
+  - "Budget comprehension and reporting"
+team: "Business Messaging Liquidity"
+teamPartners:
+  - "Guidance and Ad Creation"
+  - "Metrics and Ads Manager Reporting"
 timeline: "Q4 2022 – Q3 2024"
 heroImage: "/images/work/mml-hero.jpg"
 slug: "marketing-message-liquidity"
@@ -15,62 +20,124 @@ imageText:
   - "Liquidity"
 featured: true
 order: 1
+header: "quad"
+premiere: "2026-12-11T23:59:59-08:00"
 ---
 
-Liquidity was one of the big bets the Marketing Messages team had for the year. For us it meant integrating marketing messages into ads creation.
+<Chapter id="program" title="One budget, two strategies" toc="off">
 
-Marketing messages are campaigns sent to subscribers — people who have already shown interest and opted in. The business can then reach them directly with a coupon, a seasonal promotion, a Black Friday offer. Ads reach people who have not made that commitment yet. The two do not do the same job.
+<Beat label="TLDR">
+
+Ads are already the proven core of Meta’s business, and its biggest revenue generator. The marketing messages team is integrating marketing messages into that ads ecosystem.
+
+This project brings the two strategies together, so a business can run them as one plan. Ads reach people who have not shown interest yet, and a marketing message follows the customers who have. Used as a pair, that is a more cohesive way for the business to reach its customers.
+
+The brief hypothesized that integrating the two could unlock about $3.5 billion in incremental revenue by 2030.
+
+</Beat>
+
+<MessageExamples />
 
 <StrategyPair />
 
-Ads already lived in Ads Manager. Marketing messages followed a similar creation pattern, but sat in a different part of the product. Advertisers did not want two budgets, and they were reluctant to leave a workflow they knew for a channel whose benefit was not obvious.
+<AdsNavMove>
 
-We wanted marketing messages inside ads creation in order to leverage Meta’s optimizations — one of the strongest capabilities in the ads ecosystem. We already had optimizations for ads and for marketing messages. We did not have them operating as one system. That is Liquidity.
+<Beat label="The problem">
 
-I was one of the senior designers brought on with a Design Lead to define the end-to-end, from onboarding through reporting. That took a few sprints, with advertiser testing and reviews with Ads and Marketing Messages leadership along the way.
+Through the alpha and the beta, marketing messages lived in their own tab in Ads Manager, with no shared budget. Advertisers had to learn a second workflow and decide the split themselves. The tab was also easy to miss, so many people never found the strategy or learned what it was for.
 
-## Budget comprehension
+</Beat>
 
-Coming out of those sprints, leadership reviews, and tests, the budget strategy was set: rely on optimizations, and keep advertiser control of the split as limited as possible. A manual mix would defeat the purpose of the system. Over time, those optimizations — using ads delivery data and the rest of what Meta already knows — should get better at choosing what is best for the business.
+<Beat label="The goal">
 
-I led budget comprehension because that model was not landing. Advertisers are highly sensitive to spend. They need to know where money is going, and that optimizations are working across both channels rather than favoring one.
+For Meta, adoption meant moving creation into Ads Manager, where advertisers already worked, without surprising them that a campaign would message their subscribers.
 
-In prototype tests, ten performance marketers in Brazil, India, Mexico, Indonesia, the US, and the UK walked the integrated flow. Nine of ten expected every subscriber to receive a message, often with marketing messages taking budget first. Uploading a list felt like a guaranteed send. The list is the eligible pool. Optimizations use it, with the budget, to decide the mix. Full delivery is not guaranteed.
+For a business, that same campaign can cover the journey. Ads reach someone new, and a marketing message can follow a subscriber, with optimized delivery choosing the mix.
+
+</Beat>
+
+</AdsNavMove>
+
+<Beat label="The sprint to integrate marketing messages into ad creation">
+
+The sprint was the first pass at putting marketing messages inside ad creation. I was one of the designers on it, from onboarding through creation, then through reporting and metrics.
+
+Two prototypes went in front of Brazilian businesses, and that initial research is where budget comprehension came from. People understood that a campaign would send marketing messages, and they could find how to turn that off. They did not understand how budget and delivery would be shared with ads. I started to focus on that problem, and on reporting.
+
+The board below is one of those two prototypes from the review. One version put the off switch in the placements card, and the other put it in the audience card. The designs that shipped came after this.
+
+![Figma board for one concept-test prototype: a scroll of budget guidance, an Ads Manager creation flow, audience modals, and a budget card.](/images/work/mml-concept-test.jpg)
+
+I was asked to take both because I was seen as having strong communication skills. For budget comprehension I worked closely with the ad creation teams and the guidance teams. We were not building on our own surface. Liquidity is a horizontal team, using their components and their experiences, so a lot of the work was collaboration. I worked with the ads reporting teams in the same way, bringing marketing messages into their reporting.
+
+</Beat>
+
+</Chapter>
+
+<Chapter id="budget" kicker="Budget comprehension" title="They thought the list was a send">
+
+<Beat label="The pain">
+
+Budget comprehension came out of that initial research with Brazilian businesses. They did not understand how a shared budget would work. Bringing subscribers over felt like a guaranteed send: if the list was theirs, every subscriber would get the message, and the budget would be spent there before it was spent on ads.
+
+That is not the model. Meta’s optimizations look at the business’s budget and its past, then choose the split for that business. A full send is not guaranteed.
 
 > “With subscribers, they are my loyal customers so I expect significantly higher conversion and expect bulk of my budget (60–70%) to be assigned to WhatsApp. I will not be OK with the reverse because only I can determine the potential with WhatsApp for my business.”
 
 Marketing messages have to be enabled on the ad account through onboarding. The person who does that is often not the person who later creates the ads, so the change is easy to miss.
 
-### What we shipped
+</Beat>
 
-<FigureSlot title="Shipped — L2 right-hand rail and inline budget guidance" caption="Hero for this section: the Ads Manager screens that shipped" />
+<Beat label="What we tried">
 
-Ads Manager has three levels: L3 campaign, L2 ad set, L1 ad. Budget for a mixed campaign is set at L2 — that is also where a set can include both ads and marketing messages — so that is where we shipped.
+We explored giving advertisers control of the split. Leadership aligned on optimizations only. We looked at onboarding at L3. Campaign setup is the wrong altitude, because the fields that change sit at L2. On L2 we considered a global banner.
+
+<ExploreOptions />
+
+</Beat>
+
+<Beat label="What shipped">
+
+<FigureSlot title="L2 right-hand rail and inline budget guidance" />
+
+Ads Manager has three levels: L3 campaign, L2 ad set, L1 ad. Budget for a mixed campaign is set at L2. That is also where a set can include both ads and marketing messages, so that is where we shipped.
 
 <CampaignLevels />
 
 Two pieces of guidance: a sticky card in the right-hand rail, and an inline message on the budget field. The rail tells the person in creation that the account now includes marketing messages, and what that changes, including budget. The inline message is there if they never read the rail: this budget covers marketing messages as well as ads.
 
-### What we explored
+</Beat>
 
-We explored giving advertisers control of the split. Leadership aligned on optimizations only. We looked at onboarding at L3; campaign setup is the wrong altitude, because the fields that change sit at L2. On L2 we considered a global banner, then chose the sticky, expandable rail plus a message on the budget field itself.
+</Chapter>
 
-<ExploreOptions />
+<Chapter id="reporting" kicker="Reporting" title="The table was not theirs">
 
-## Reporting
+<Beat label="The pain">
 
-Reporting is horizontal. Any change in that table meant working with both the metrics team and the ads team, and we had little control over the reporting design itself. I was asked to lead it because the work is collaborative, and collaboration and communication are where I am strongest.
+Reporting is horizontal. Any change in that table meant working with the metrics team and the ads team, and we had little control over the reporting design itself.
 
-The metrics were not new. What was new was the strategy: marketing messages had never been added to ads reporting this way, and that required onboarding. It was a first for Marketing Messages. Most advertisers were not on Liquidity, so those columns did not belong in the default table. They did belong for anyone who had sent a mixed campaign.
+The metrics were not new. What was new was the strategy. Marketing messages had never been added to ads reporting this way, and that required onboarding. Most advertisers were not on Liquidity, so those columns did not belong in the default table. They did belong for anyone who had sent a mixed campaign.
 
-I joined the ads team’s sprint on new experiences. Together we defined when the new-user experience appears, how it is written, and what happens after they answer. If they agree, the table updates to include two marketing-message metrics. If they decline, we point them to controls that already existed — turning metrics on later, or customizing the campaign reporting table. The work was making those options clear, not inventing a new way to rearrange the table.
+</Beat>
 
-<FigureSlot title="Reporting NUX — when to surface, permission, and how to change the table later" caption="Replace with shipped reporting screens when mocks are in" />
+<Beat label="What we tried">
 
-## Takeaways
+I joined the ads team’s sprint on new experiences. A Messaging overlay would have been our table on top of theirs. We did not build one. Together we defined when their new-user experience appears, how it is written, and what happens after someone answers.
 
-What I would keep is sitting in the ads team’s sprints. Reporting only works if the NUX is their table, their language, and a path that already existed — not a Messaging overlay. It was faster to learn that in the room than from decks.
+</Beat>
+
+<Beat label="What shipped">
+
+If they agree, the table updates to include two marketing-message metrics. If they decline, we point them to controls that already existed: turning metrics on later, or customizing the campaign reporting table. The work was making those options clear, not inventing a new way to rearrange the table.
+
+<FigureSlot title="When the table updates, and how to change it later" />
+
+</Beat>
+
+</Chapter>
+
+## What I would keep
+
+What I would keep is sitting in the ads team’s sprints. Reporting only works if the new-user experience is their table, their language, and a path that already existed. It was faster to learn that in the room than from decks.
 
 What I would change is bringing GTM into the budget conversation as soon as testing showed people expected a guaranteed send. A lot of that education has to come from a rep, not only from the rail. I would also document decisions more tightly. Leadership from different orgs was reviewing a fast sprint, and it was hard to track what had actually been agreed.
-
-The larger lesson is that Liquidity fails if people do not trust spend. Optimizations can allocate across ads and messages; they cannot, on their own, explain where the money went. Budget comprehension and a reporting NUX for a new strategy are the same problem at two moments in Ads Manager.

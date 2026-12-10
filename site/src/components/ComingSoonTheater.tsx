@@ -88,14 +88,14 @@ export default function ComingSoonTheater() {
         </motion.div>
       </div>
       <div className="relative z-10 order-1 min-w-0 sm:order-2">
-        <div className="relative z-10 h-[clamp(8.5rem,30svh,16rem)] w-full sm:ml-[-2rem] sm:h-72 sm:w-[calc(100%+2rem)] md:ml-[-2.5rem] md:h-[min(80svh,calc(100svh-6.5rem))] md:w-[calc(100%+2.5rem)]">
+        <div className="stage-image">
           <div
             className="absolute inset-0"
             style={{ transform: `translate3d(${imageDrift}px, 0, 0)` }}
           >
             <div
+              className="stage-sage"
               aria-hidden
-              className="absolute -bottom-3 -left-4 z-0 hidden h-16 w-28 bg-accent/40 sm:block"
             />
             <div className="absolute inset-0 z-10 overflow-hidden bg-text md:right-0">
               <img
@@ -111,16 +111,23 @@ export default function ComingSoonTheater() {
   );
 
   if (!pinned) {
-    return <div className="page-pad py-10 md:py-16">{slide}</div>;
+    return (
+      <>
+        <PhoneComingSoon />
+        <div className="hidden page-pad py-10 sm:block md:py-16">{slide}</div>
+      </>
+    );
   }
 
   return (
-    <div
-      ref={theaterRef}
-      className="relative"
-      style={{ height: "200vh" }}
-      aria-label="Work coming soon"
-    >
+    <>
+      <PhoneComingSoon />
+      <div
+        ref={theaterRef}
+        className="relative hidden sm:block"
+        style={{ height: "200vh" }}
+        aria-label="Work coming soon"
+      >
       <div className="sticky top-0 h-[100svh] overflow-hidden">{slide}</div>
       <div
         className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 md:block"
@@ -140,5 +147,37 @@ export default function ComingSoonTheater() {
         />
       </div>
     </div>
+    </>
+  );
+}
+
+function PhoneComingSoon() {
+  return (
+    <section className="pt-2 sm:hidden" aria-label="Work coming soon">
+      <div className="page-pad">
+        <h2 className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.03em] text-text">
+          Work<span className="text-accent">.</span>
+        </h2>
+        <p className="mt-2 font-mono text-[0.625rem] font-medium tracking-[0.14em] uppercase text-text-muted">
+          Coming soon
+        </p>
+      </div>
+      <div className="relative mt-4">
+        <div className="relative z-10 aspect-[4/5] overflow-hidden bg-text">
+          <img
+            src="/images/work/coming-soon-agents.jpg"
+            alt="Two small agents stacking code like building blocks"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+        <span
+          aria-hidden
+          className="absolute bottom-0 left-[var(--page-pad)] z-0 h-8 w-14 translate-y-2 bg-accent/40"
+        />
+      </div>
+      <p className="page-pad mt-5 text-[0.9375rem] leading-snug text-text-secondary">
+        Case studies are still being written. The resume is ready below.
+      </p>
+    </section>
   );
 }

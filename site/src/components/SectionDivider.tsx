@@ -6,13 +6,18 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 interface SectionDividerProps {
   label: string;
+  id?: string;
+  inset?: boolean;
 }
 
-export default function SectionDivider({ label }: SectionDividerProps) {
+export default function SectionDivider({ label, id, inset = false }: SectionDividerProps) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="flex items-center gap-5 page-pad my-[clamp(2rem,4vw,3rem)]">
+    <div
+      id={id}
+      className={`flex scroll-mt-28 items-center gap-5 my-[clamp(2rem,4vw,3rem)] [&+h2]:mt-0 [&+h3]:mt-0 ${inset ? "" : "page-pad"}`}
+    >
       <span className="font-mono text-[0.5625rem] font-medium tracking-[0.15em] uppercase text-text-muted shrink-0">
         {label}
       </span>

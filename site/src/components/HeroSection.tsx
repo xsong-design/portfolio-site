@@ -5,11 +5,11 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type MutableRefObject,
 } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const DISPLAY = "clamp(3.5rem, 12vw, 9rem)";
 const INK = "color-mix(in srgb, var(--color-accent) 65%, transparent)";
 const RAIL = "color-mix(in srgb, var(--color-accent) 20%, transparent)";
 
@@ -26,12 +26,14 @@ type Letter = {
   mark?: "crown" | "tittle" | "loop" | "bowl" | "arch";
 };
 
-const LETTERS: Letter[] = [
+const XIAO: Letter[] = [
   { id: "x", ch: "x" },
   { id: "i", ch: "i", mark: "tittle" },
   { id: "a", ch: "a" },
   { id: "o-xiao", ch: "o", mark: "crown" },
-  { id: "space", ch: "\u00a0" },
+];
+
+const SONG: Letter[] = [
   { id: "s", ch: "s", mark: "bowl" },
   { id: "o-song", ch: "o" },
   { id: "n", ch: "n", mark: "arch" },
@@ -118,6 +120,37 @@ function Glyph({ ch, mark }: { ch: string; mark?: Letter["mark"] }) {
   );
 }
 
+function NameLetter({
+  letter,
+  index,
+  noMotion,
+  letterRefs,
+}: {
+  letter: Letter;
+  index: number;
+  noMotion: boolean;
+  letterRefs: MutableRefObject<Record<string, HTMLSpanElement | null>>;
+}) {
+  return (
+    <motion.span
+      ref={(el) => {
+        letterRefs.current[letter.id] = el;
+      }}
+      data-letter={letter.id}
+      className="relative inline-block"
+      initial={noMotion ? { opacity: 1 } : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{
+        duration: 0.5,
+        ease: EASE,
+        delay: 0.04 * Math.min(index, 5),
+      }}
+    >
+      <Glyph ch={letter.ch} mark={letter.mark} />
+    </motion.span>
+  );
+}
+
 export default function HeroSection() {
   const prefersReduced = useReducedMotion();
   const noMotion = !!prefersReduced;
@@ -164,19 +197,9 @@ export default function HeroSection() {
   return (
     <section
       data-hero
-      className="relative min-h-[100svh] flex flex-col items-center justify-center page-pad py-[clamp(5rem,12vh,8rem)] overflow-visible"
+      className="relative flex flex-col items-stretch justify-end page-pad overflow-visible sm:min-h-[100svh] sm:items-center sm:justify-center sm:py-[clamp(5rem,12vh,8rem)]"
     >
-      <div
-        ref={frameRef}
-        className="relative"
-        style={{
-          fontSize: DISPLAY,
-          paddingTop: "4.5rem",
-          paddingBottom: "5rem",
-          paddingLeft: "clamp(2rem, 6vw, 4rem)",
-          paddingRight: "clamp(6rem, 14vw, 10rem)",
-        }}
-      >
+      <div ref={frameRef} className="hero-frame relative">
         {/* Rails */}
         <div
           className="hidden sm:block absolute left-0 right-0 pointer-events-none z-0"
@@ -213,28 +236,32 @@ export default function HeroSection() {
         </motion.span>
 
         <h1
-          className="relative z-10 m-0 text-center font-display font-bold leading-[1.1] tracking-[-0.02em] whitespace-nowrap"
+          className="relative z-10 m-0 text-left font-display font-bold leading-[0.92] tracking-[-0.02em] sm:text-center sm:leading-[1.1] sm:whitespace-nowrap"
           style={{ fontSize: "1em", color: NAME }}
         >
-          {LETTERS.map((letter, i) => (
-            <motion.span
-              key={letter.id}
-              ref={(el) => {
-                letterRefs.current[letter.id] = el;
-              }}
-              data-letter={letter.id}
-              className="relative inline-block"
-              initial={noMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{
-                duration: 0.5,
-                ease: EASE,
-                delay: 0.04 * Math.min(i, 5),
-              }}
-            >
-              <Glyph ch={letter.ch} mark={letter.mark} />
-            </motion.span>
-          ))}
+          <span className="block sm:inline">
+            {XIAO.map((letter, i) => (
+              <NameLetter
+                key={letter.id}
+                letter={letter}
+                index={i}
+                noMotion={noMotion}
+                letterRefs={letterRefs}
+              />
+            ))}
+          </span>
+          <span className="mt-[0.08em] block pl-[18%] sm:mt-0 sm:inline sm:pl-0">
+            <span className="hidden sm:inline">{"\u00a0"}</span>
+            {SONG.map((letter, i) => (
+              <NameLetter
+                key={letter.id}
+                letter={letter}
+                index={i + XIAO.length + 1}
+                noMotion={noMotion}
+                letterRefs={letterRefs}
+              />
+            ))}
+          </span>
         </h1>
 
         {/* Vertical callouts — tip sits just off the letter, not on it */}
@@ -325,29 +352,22 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <motion.ul
-        className="sm:hidden mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 list-none p-0 m-0 max-w-sm"
+      <motion.div
+        className="sm:hidden mt-8"
         initial={noMotion ? { opacity: 1 } : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, ease: "easeOut", delay: 0.5 }}
+        transition={{ duration: 0.4, ease: "easeOut", delay: 0.4 }}
       >
-        {[
-          "Meta",
-          "Product designer",
-          "Awake",
-          "Livecontrol",
-          "DoorDash",
-          "Walmart",
-        ].map((text) => (
-          <li
-            key={text}
-            className="font-display italic font-normal tracking-[0.01em]"
-            style={{ fontSize: "0.6875rem", color: INK }}
-          >
-            {text}
-          </li>
-        ))}
-      </motion.ul>
+        <p
+          className="font-display italic text-[1.0625rem] leading-snug"
+          style={{ color: INK }}
+        >
+          Product designer
+        </p>
+        <p className="mt-1 font-mono text-[0.625rem] font-medium tracking-[0.16em] uppercase text-accent-text">
+          Meta
+        </p>
+      </motion.div>
     </section>
   );
 }

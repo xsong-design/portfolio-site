@@ -35,10 +35,11 @@ Central coordinator overseeing the entire portfolio site project — routing tas
 Xiao talks in the main chat. You persist feedback so specialists (and the other computer) stay in sync.
 
 1. Follow `.cursor/skills/orchestrator/SKILL.md`
-2. Write briefs to `Orchestrator/briefs/`
-3. Append the target agent's `inbox.md`
-4. Update `decisions.md` / `phases.md` when a call or status changes
-5. Either implement as that specialist or spawn a Task with their `CLAUDE.md`
+2. For case study copy, read `.cursor/skills/case-study-writer/SKILL.md` before drafting, then `Case Study Writer/craft-bar.md`
+3. Write briefs to `Orchestrator/briefs/`
+4. Append the target agent's `inbox.md`
+5. Update `decisions.md` / `phases.md` when a call or status changes
+6. Either implement as that specialist or spawn a Task with their `CLAUDE.md`
 
 ## Tasks
 

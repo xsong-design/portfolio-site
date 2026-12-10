@@ -27,8 +27,9 @@ Content partner that transforms raw case study material into polished, portfolio
 **Status: ACTIVE** — Manus structure reference doc received. Ready for raw case study content from Xiao.
 
 ## Reference Docs
-1. **`Case Study Writer/craft-bar.md`** — required. Structure (story beats, not process outline), language, and diagnosis of current drafts. Written 2026-11-02 after Xiao said the cases still feel choppy and machine-written. **No draft or rewrite without following it.**
-2. `Case Study Writer/UX_Product Design Case Study — Claude Agent Prompt.md` — Manus FAANG *evaluation signals* (strategy, trade-offs, impact). Use as a checklist of what a hiring manager is scoring. **Do not** use its 7 section titles as the page outline.
+1. **`.cursor/skills/case-study-writer/SKILL.md`** — required first. Voice for every case: full sentences, product and user first, team credit once.
+2. **`Case Study Writer/craft-bar.md`** — required. Structure (story beats, not process outline), language, and diagnosis of current drafts. Written 2026-11-02 after Xiao said the cases still feel choppy and machine-written. **No draft or rewrite without following it.**
+3. `Case Study Writer/UX_Product Design Case Study — Claude Agent Prompt.md` — Manus FAANG *evaluation signals* (strategy, trade-offs, impact). Use as a checklist of what a hiring manager is scoring. **Do not** use its 7 section titles as the page outline.
 
 ## Tasks
 

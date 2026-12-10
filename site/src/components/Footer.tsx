@@ -14,13 +14,13 @@ export default function Footer() {
   };
 
   return (
-    <footer className="no-print page-pad pt-[clamp(5rem,8vw,7rem)] pb-[clamp(3rem,5vw,4rem)] border-t border-border">
+    <footer className="no-print page-pad border-t border-border pt-10 pb-8 sm:pt-[clamp(5rem,8vw,7rem)] sm:pb-[clamp(3rem,5vw,4rem)]">
       <ScrollReveal>
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
           <div>
             <Link
               href="/"
-              className="font-display text-[1.75rem] font-bold tracking-[-0.03em] text-text hover:text-accent transition-colors duration-300"
+              className="hidden font-display text-[1.75rem] font-bold tracking-[-0.03em] text-text hover:text-accent transition-colors duration-300 sm:inline"
               data-hover
             >
               xiao song.

@@ -15,53 +15,98 @@ imageText:
   - "Browse"
 featured: true
 order: 3
+header: "quad"
 ---
 
-I joined Walmart to work on Search & Browse. That is what I was hired to do: personalize shopping on Walmart.com, where the catalog runs to millions of SKUs.
+### Evolving search
 
-A query like AA batteries returned 6,266 items. Rugs — the #1 search on the site — had more than 130,000. Sort and filter were not enough. People were taking about 20 actions before anything went in the cart, and 47% of tracked online customer feedback was about search and browse.
+Walmart was booming. E-commerce was in a huge growth stretch, and shoppers were moving online more than ever, with Amazon’s rise and with events like COVID-19 changing how people bought. Walmart acquired Jet.com, expanded internationally, and grew a third-party marketplace to catch up. The SKUs and the kinds of inventory that came with that started to create problems for search.
 
-The job was not to polish those filters. It was to make search feel personal at that scale — modules that change with what someone is shopping for, instead of one layout for every query. I owned two of those modules, Top Picks and Shop By, through design, delivery, and A/B test.
+### The problem
 
-## How we thought about the problem
+A query for AA batteries returned 6,266 items. Of all tracked online customer feedback, 47% was about search and browse. People took about 20 actions before adding to cart, and that was only on Walmart’s top 10 search queries.
 
-Search is hard because the trip is not always the same. Sometimes you need batteries because the remote died. Sometimes you are restocking. Sometimes you are remodeling and you will visit a few times before you buy.
+<SectionDivider id="tackled" inset label="How I tackled the problem" />
 
-We mapped journeys three ways:
+<SpecialistReach>
 
-- **Occasion** — urgent, routine, or planned research
-- **What they want from search** — cheapest, something they can trust, or room to compare
-- **Product type** — low-consideration (batteries) vs high-consideration (TVs, rugs)
+I hosted a brainstorm with XFNs and <LineMark>category specialists</LineMark> from our <LineMark>top searched queries</LineMark>.
 
-That became the strategy. Do not build one search. Build modules that can change with the query and the category.
+</SpecialistReach>
 
-The old success metrics were mostly speed and filter use. I pushed for whether people actually found something: **find-it score** on the top results, **add-to-cart**, and **NPS**. Make search easier, not just faster.
+### Who are category specialists
 
-The working team was small and mixed: UX, CX PMs, data scientists, a researcher. We partnered with frontend and backend leads, and with category specialists — the buyers who own Home, Fashion, Everyday Living, and so on.
+Over a thousand category specialists work in Walmart e-commerce. They manage a product category from inventory through sales: assortment planning, supplier relations, pricing, and performance analysis.
 
-We went through a lot of ideas, tested about 50, and used co-creation (designing with customers) and storyboards to pick what to build. The two that I took to ship were Top Picks and Shop By.
+### Why I reached out
 
-## Top Picks
+A friend of mine happened to be a category specialist at the time. They sit outside the tech org, and they are often people we never talk to. That first session was there to help them understand what we were trying to accomplish for customers, and to hear firsthand how shoppers at Walmart think.
 
-Top Picks pulls **four choices** out of thousands of results: top selling, best ratings, best deal, and budget-friendly (cheapest per unit). For batteries, that is a shortcut. For Samsung TVs, the same pattern translates specs (4K, 200Hz, UHD) into language people use — “great value,” “budget friendly” — because 200Hz means nothing if you do not already know TVs. Category specialists helped curate those picks.
+From that meeting, the team dissected the ideas and organized them into directions we could work from. We already knew shopping journeys were different, but not how much they varied. Each category specialist brought insight on how people shop their category, how they select a product, and what gets listed on Walmart.
 
-I tried a few looks. Color behind each segment turned into a rainbow once it repeated down the page. A four-grid and a carousel both ate too much. We landed on a fold-based layout, then had to pull back: putting every pick above the fold shoved organic results down, and we were giving up too much information per tile. Tiles were capped at **320px** (iPhone 5SE width). Horizontal and vertical scroll both had to work so the module did not bury the rest of search.
+As a group, we decided to focus on three themes for how shoppers shop: occasion, price sensitivity, and product type.
 
-## Shop By
+<JourneyTrips />
 
-Shop By is contextual filters, shown as you go, based on the product. For rugs, text filters like “velvet” or “twill” do not mean much. Shop By uses **images** — shop by room, shop by style — so people narrow with things they can see. Picking a filter reloads results without a full page refresh.
+<SectionDivider id="explorations" inset label="The endless explorations" />
+
+<Split flush>
+
+### No journey is the same
+
+Every meeting after that was a smaller session, with different category specialists and with the rest of the team. We kept drawing, writing, and ideating. New variables kept showing up, and new ideas kept opening, so the meetings never settled. That is why we needed research to ground us.
+
+Our researcher stepped in and said this was a good time to test. They suggested a co-creation study, and that is how we started to unravel the mess.
+
+<SessionReel />
+
+</Split>
+
+<SectionDivider id="research" inset label="Collaborating with customers" />
+
+### What a co-creation study is
+
+We had sketched more modules than a customer could react to. Product managers, product designers, category specialists, and the other XFNs picked their favorites, five to ten modules at a time. Together we wanted about 50 modules to test with real customers.
+
+<DraftStudy />
+
+We cut those modules out and laminated them, then took them to Portland. A product designer and a researcher sat in the sessions. The study ran across two days, and a different group of customers came in each day. We had them imagine a shopping journey and build the search experience they wanted for it. There were more journeys than these three. Shopping for kids at Christmas fit occasion, paper tissues that were all the same fit price sensitivity, since the shopper wanted the best bang for the buck, and a splurge on a new TV fit product type.
+
+Participants used the modules like Legos and built the shopping journey they wanted. The cards were laminated, so they could draw on one if search was missing something. Blank cards were there for a module we had not thought of.
+
+After the study, we regrouped in San Bruno, where our researcher presented a readout of which modules performed best. We took the top four modules. I owned two of them, and the other product designer owned the other two. From that point, the goal was to work with the product manager and the engineers to deliver those modules. The two I owned were Top Picks and Shop By.
+
+<SectionDivider id="top-picks" inset label="Top Picks" />
+
+Top Picks is a short list of the best options. It works for a quick search and a higher consideration search.
+
+<TopPicksPair />
+
+A search for AA batteries should not turn into a sea of AAA and C batteries. Top Picks shows the best of them: the top selling pack, the highest rated one, and the budget-friendly choice.
+
+The same module works for a higher consideration search, like televisions. Terms such as LED, OLED, HDR, and 4K mean little if you do not already know TVs. Category specialists can use layman's terms, and they fill four slots in the language their customers use: best color, best picture, a budget-friendly choice, and whatever else that category wants its shoppers to see.
+
+<SectionDivider id="shop-by" inset label="Shop By" />
+
+Shop By is progressive filtering. The filters show up as you go, based on the product.
+
+<ShopByScreen />
+
+For rugs, text filters like “velvet” or “twill” do not mean much. Shop By uses **images** — shop by room, shop by style — so people narrow with things they can see. Picking a filter reloads results without a full page refresh.
 
 The trade-off was familiar text lists vs visual filters. Text was what people knew. It failed on categories where the words are insider language. Co-creation sessions had people reaching for pictures, not labels. Category specialists curated the imagery.
 
-**Inline filters** sit further down as lighter chips for people who are still scrolling. Same idea, smaller interruption.
+Shop By went through many other iterations. Some were images, some were color, and some were text. I landed on the clean square, so one design could scale across filter types and product categories.
 
-## How the modules sit in search
+<ShopByExplorations />
 
-As you scroll results, modules inject between product tiles based on the query and category. Top Picks is near the top. Shop By shows up once you have seen the first results and likely need help narrowing. The modules are separate units so we could compose them differently later — not a one-off redesign of the whole page.
+<SectionDivider id="in-search" inset label="How the modules sit in search" />
 
-I worked with frontend and backend leads so the framework could inject modules, change them by category, and pull content from the specialist teams.
+I worked with category specialists and engineers on a final pass at the framework for where our modules would land in search. The page structures give the products we tested a layout for the modules. A search can be a subject alone, such as battery. It can add an attribute, such as AA, and then a brand, such as Duracell double A batteries. Each stack is the search we should present.
 
-## Impact
+<PageStructures />
+
+<SectionDivider id="impact" inset label="Impact" />
 
 Both modules A/B tested against existing search:
 
@@ -70,10 +115,8 @@ Both modules A/B tested against existing search:
 
 They held up on low-consideration queries (batteries, household) and high-consideration ones (TVs, rugs). That was the point of the system: same pattern, different content logic.
 
-## What I would do differently
+<SectionDivider id="takeaways" inset label="Takeaways" />
 
-I would have pushed personalization sooner. The modules knew the **query** and the **category**. They did not know the **person**. Someone who always buys Duracell should not see the same Top Picks as a first-time battery shopper. The architecture could have supported that. We did not get there while I was on the team.
+I love to build relationships. I look for new people to connect with, and I collaborate with intelligent people so I can simplify the process.
 
-What I would keep is the way the team was built. Data scientists, specialists, and research were in the work, not reviewing it after. Co-creation kept us honest about how people actually shop.
-
-Search is huge. You cannot wander it. This project was practice in going wide, then cutting hundreds of ideas down to two modules we could actually test.
+This was a pleasure, and a unique chance to set a foundation for what comes next. I have since taken on more responsibility on the bottom of the funnel team. My wish for search and browse is that it keeps expanding, invents new modules, and keeps personalizing shopping journeys for every customer.

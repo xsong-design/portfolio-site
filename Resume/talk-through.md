@@ -37,7 +37,7 @@ Space follows impact, not age.
 
 ## Numbers already on the resume
 
-- $1.4B additional revenue projected by 2026 (Meta, Ads Manager)
+- $3.5B incremental revenue hypothesized by 2030 (Meta, Ads Manager)
 - $30M Series A (LiveControl)
 - Tip rates up by more than 20% (Walmart)
 - 37M+ customers (Walmart, traceable tender)
@@ -111,7 +111,7 @@ Contract through TEKsystems. Liquidity only. Click to Subscribe stays off. He su
 
 **Recruiter PDF**
 
-Supported the end-to-end integration of WhatsApp marketing messages into ads creation in Ads Manager, projected to add $1.4B in revenue by 2026.
+Supported the end-to-end integration of WhatsApp marketing messages into ads creation in Ads Manager, hypothesized at $3.5B in incremental revenue by 2030.
 
 Joined a small design team for the opening sprint, then led budgeting and post-creation reporting with the vertical ads, marketing messages, and metrics teams.
 
@@ -122,7 +122,7 @@ Same two sentences.
 **LinkedIn**
 
 ```
-I supported the end-to-end integration of WhatsApp marketing messages into ads creation in Ads Manager, projected to add $1.4B in revenue by 2026.
+I supported the end-to-end integration of WhatsApp marketing messages into ads creation in Ads Manager, hypothesized at $3.5B in incremental revenue by 2030.
 
 I joined a small design team for the opening sprint, then led budgeting and post-creation reporting with the vertical ads, marketing messages, and metrics teams.
 ```

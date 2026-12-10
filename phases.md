@@ -69,6 +69,7 @@ Establish visual direction and build the site simultaneously. Design decisions h
 | Page transition animations | Front End | Pending |
 | Scroll-driven animations | Front End | Pending |
 | Hover/cursor micro-interactions | Front End | Pending |
+| Phone layout (thumb bar, poster, work reel) | Designer + Front End | ✅ `Designer/mobile-spec.md` — under 640px |
 | Reduced motion support | Front End | Pending |
 | Content schema (MDX for case studies) | Back End | Pending |
 | Deployment pipeline (Vercel preferred; GitHub Pages workflow still in repo) | Host + Back End | 🔄 In Progress — Host agent added; live URL blocked on Vercel login + GitHub |
@@ -77,8 +78,8 @@ Establish visual direction and build the site simultaneously. Design decisions h
 ### Content Being Written in Parallel
 | Case Study | Status |
 |------------|--------|
-| Marketing Message Liquidity | 🔄 Opening rewrite from Xiao talk-through; budget/reporting detail next |
-| Driver Tipping at Walmart | ⏸ Paused — outline voice; dates vs old site unresolved |
+| Marketing Message Liquidity | 🔄 Live content pass — Xiao talking through on mobile, starting here |
+| Driver Tipping at Walmart | 🔄 Active — two lanes: copy owns the MDX, visuals own the tipping components |
 | Search & Browse at Walmart | ⏸ Draft exists; waiting on Xiao voice + craft bar |
 
 ### Exit Criteria

@@ -1,10 +1,10 @@
 ---
 title: "Driver Tipping at Walmart"
-subtitle: "Move tipping to checkout so Spark drivers get paid, and customers know it is only for grocery delivery"
-description: "Post-delivery tips were getting lost. I designed tipping at checkout for Spark grocery delivery — 100% to the driver, and only on the grocery cart in an app that mixed store and fulfillment orders."
+subtitle: "A stronger fleet, so drivers feel rewarded and customers get a professional delivery"
+description: "Tipping moved into Walmart checkout for store delivery. All of it goes to the driver. The review order also holds a warehouse shipment, and the tip does not apply to that."
 company: "Walmart"
 year: "2020–2021"
-role: "Product Designer — Spark driver tipping at checkout"
+role: "Product Design Lead — Spark driver tipping at checkout"
 team: "Fulfillment"
 timeline: "Nov 2020 – March 2021"
 heroImage: "/images/work/dtwm-hero.jpg"
@@ -14,40 +14,73 @@ imageText:
   - "Tipping"
 featured: true
 order: 2
+header: "quad"
 ---
 
-This work came about because of COVID. People could not go to stores, so Walmart delivered groceries through DoorDash. Those drivers jump between apps depending on pay. Grocery time slots are time-sensitive, and we could not meet demand. Walmart wanted its own Spark fleet. More drivers meant more slots. Tipping had to help keep that fleet.
+### Building the delivery network
 
-## After delivery, the tip disappeared
+Grocery delivery had become a hot commodity. COVID-19 changed how people shopped, because they could not leave their homes. They relied on a delivery to show up at the doorstep on time, when they wanted it, and where they wanted it. That demand was more than Walmart could fulfill.
 
-With DoorDash, the tip sat after delivery. Once groceries arrived, most people did not come back. Those tips were lost.
+### The problem
 
-I designed moving the ask to checkout — while someone is already paying. We looked at competitors first. Two things had to be obvious there: 100% of the tip goes to the driver, and it only applies to grocery delivery.
+Groceries are very time sensitive. Fresh and frozen goods cannot sit outside the door for hours, so people fought over delivery slots. Many could not find a slot that fit their time. Walmart relied on DoorDash and had no fleet of its own, so it could not open more of them.
 
-## Grocery only, in a mixed cart
+<PartyMarks>
 
-Store groceries and online fulfillment were merging into one app. A cart could mix items a driver brings from the store with items that ship. Walmart customers are budget-sensitive. They needed to feel they could tip, and to see that the tip was for the grocery delivery, not the whole mixed cart.
+**Walmart** needed to expand its own delivery fleet to keep up with the demand. That fleet is Spark.
 
-<SparkParties />
+**Drivers** needed a tip that made the trip worth taking. Without it, they took the app that paid more.
 
-My job was that checkout moment: when to ask, how to say the money goes to the driver, and how to keep it on groceries only.
+**Customers** needed a grocery slot, so they could get their goods when they wanted them.
 
-## What we shipped
+</PartyMarks>
 
-<FigureSlot title="Shipped — checkout tipping for grocery delivery" caption="Hero for this section: the screens that shipped. Talk through the final so we can write it." />
+<SectionDivider id="tackled" inset label="How I tackled the problem" />
 
-## What we tried
+I started with competitive research. I mapped Uber, Instacart, Grubhub, Postmates, DoorDash, Target, and Shipt, because I wanted to understand what businesses like ours already had, and what the conventions were.
 
-We tried percent of the order (15%, 20%) against set dollars ($3, $5). We tried an empty tipping module against a preselected amount — on unless the customer removes it. We tried putting the module on its own, right above the wallet, versus inside the grocery cart, where it reads as part of that order.
+<CompetitorTips />
 
-Those three questions are what the final had to answer.
+Uber, Instacart, Grubhub, and Postmates asked for the tip in checkout. DoorDash, Target, and Shipt asked after delivery. With DoorDash, that was the only place it could sit.
 
-<TippingTried />
+That research led to conversations with the business partners. Those conversations dictated the direction. To balance the business goals, I decided to test a tip inside checkout.
 
-## Takeaways
+<SectionDivider id="tip-explorations" inset label="Explorations" />
 
-COVID showed up while I was on Search & Browse. I moved to checkout — fulfillment, the bottom of the funnel — mainly to take on more responsibility. Search and browse is nice to have. The real complexity sits in checkout. Business goals changed with COVID. I had to get adaptive: sit with business partners to name the problem, then solve it.
+<TippingExplore />
 
-What I would keep is that communication. Not only UX, engineering, and PM. At the bottom of the funnel you also need business and legal in the room, and a real working relationship with both.
+I explored whether to pre-fill a tip or leave the module empty. Left empty, a lot of people would never touch it. To meet the business goals, I was willing to pre-select an amount, and to let a customer clear it or change it after delivery.
 
-What that taught me as I grew into a senior designer: the job is not only the customer, or the business of that customer. It is every party in the mix, and one solution that still holds.
+The riskier choice was to pre-select the middle amount, and to skip an easy Not now. A customer could still reach zero, inside Custom. I was comfortable with that even for budget-sensitive customers, because they could revisit the tip after checkout. Rewarding a good delivery was how a customer got better service the next time, and more slots.
+
+I compared a percentage with dollars. A percentage followed the cart total, so a big order produced a very large tip. Dollars were easier to judge. I still compared the two.
+
+<SectionDivider id="placement" inset label="Where it sits in checkout" />
+
+<TippingCheckout />
+
+Walmart’s review order stacks two bags, then payment, then the total. Delivery from the store is first, and the tip applies only to that bag. Shipping sits under it, labeled Fulfilled by Walmart, for anything a warehouse sends.
+
+With the content strategist, the name followed where the module sat. Inside the store bag, driver tip is enough, because the bag already says which delivery it pays for. Outside that bag, it is called store delivery tip.
+
+I worked closely with the checkout leads on where it should sit. I wanted the tip inside the store bag, next to the delivery it pays for. Checkout wanted it under the payment method. People drop off on this page, and the tip is optional, so they wanted every required step finished first. The optional step would be the last thing before Place order.
+
+I went with checkout’s preference. They are the experts on that page.
+
+<SectionDivider id="shipped" inset label="What shipped" />
+
+With the business goals and the original direction in mind, the module that shipped preselected the middle dollar amount. Those amounts followed the grocery total. A small cart, a medium one, and a large one each had its own set. The middle amount in that set was already selected. There was no easy way to clear that tip, because the module was there to encourage tipping. A customer who wanted zero could still get there, through a custom amount. The module was marked optional. It told people that 100% of the tip goes to the driver, and that they could change the amount after checkout.
+
+<ShippedCheckout />
+
+After the order is dropped off, the rating screen gives customers a way to reward a driver for good work. A customer who skipped the tip at checkout, or set it to zero, can choose one here. A customer who already set one can change it to match the work, so drivers have a reason to do the job well on the way. All of the tip still goes to the driver, and it still applies only to grocery delivery.
+
+<TippingAfter />
+
+<SectionDivider id="impact" inset label="Impact" />
+
+Tip rates rose by more than 20%. That rise was projected to bring more drivers onto Spark, Walmart’s driver fleet, and to keep the ones already there. Drivers were being rewarded. A growing number spent more time on Spark, and they passed that on to customers through better deliveries.
+
+<SectionDivider id="takeaways" inset label="Takeaways" />
+
+I enjoyed the balance of this work. It was never a decision for one group. Serving the delivery driver and the customer well meant the two could benefit each other.

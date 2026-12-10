@@ -93,7 +93,7 @@ export default function AboutPage() {
 
       {/* ─── Philosophy ─── */}
       <SectionDivider label="philosophy" />
-      <section className="py-12">
+      <section className="pb-12">
         <ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl">
             <div>
@@ -126,7 +126,7 @@ export default function AboutPage() {
 
       {/* ─── Experience ─── */}
       <SectionDivider label="experience" />
-      <section className="py-12">
+      <section className="pb-12">
         <ScrollReveal>
           <h2 className="font-display text-[1.75rem] font-bold tracking-[-0.02em] text-text mb-10">
             Experience
@@ -162,7 +162,7 @@ export default function AboutPage() {
 
       {/* ─── Skills ─── */}
       <SectionDivider label="skills & tools" />
-      <section className="py-12">
+      <section className="pb-12">
         <ScrollReveal>
           <h2 className="font-display text-[1.75rem] font-bold tracking-[-0.02em] text-text mb-4">
             Skills &amp; Tools

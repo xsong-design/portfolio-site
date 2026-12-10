@@ -2,6 +2,135 @@
 
 Append-only. Newest at the top. Filled by the Orchestrator from Xiao's feedback.
 
+## 2026-12-06 — Left-align the timeline
+Xiao: the alignment looks a little weird. Left-align everything, including checkout / pre-transaction and delivered / post-delivery, so there are not double rags on both sides.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-timeline-left.md`
+
+## 2026-12-06 — Use the companies’ own icons
+Xiao: use the actual app logos if possible. If not, keep the drawn squares.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-real-logos.md`
+
+## 2026-12-06 — Add Grubhub, Postmates, and Shipt
+Xiao: add the other delivery services. Grubhub and Postmates join pre-transaction tipping. Shipt joins post-delivery.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-more-services.md`
+
+## 2026-12-06 — App squares for every service mark
+Xiao: put every mini logo in the same little app square as Uber, because the others are hard to see. He also asked which other delivery services could join the set.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-app-squares.md`
+
+## 2026-12-06 — Name pre-transaction and post-delivery
+Xiao: the timeline does not say this is about tipping. Add pre-transaction tipping versus post-delivery.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-when.md`
+
+## 2026-12-06 — Small logos in front of the services
+Xiao: the timeline is much better. Add a small logo in front of each service name so they are easier to recognize. The words alone are too subtle.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-service-marks.md`
+
+## 2026-12-06 — A timeline instead of phone screens
+Xiao: the phone screens are hard to read. Use a small timeline from slot selection to search to checkout to delivery to delivered, and mark where the tip was asked.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-timeline.md`
+
+## 2026-12-06 — Competitor screens have to be the real ones
+Xiao: the generic phones are hard to read. Screenshots would be the best way to show the research. He asked if those screenshots exist.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-real-screens.md`
+
+## 2026-12-06 — Three ways to show the research
+Xiao: the words are not enough. He wants the frame to show that he did the research. Screenshots of the apps do not fit. He suggested a carousel and asked to play with ideas.
+
+Brief: `Orchestrator/briefs/2026-12-06-tipping-research-studies.md`
+
+## 2026-12-06 — A draft board, not a crowd
+Xiao: the first co-creation visual feels heavy. He only needed to show a draft. Think of a draft board, with project managers, product designers, category specialists, and engineers. Modules can be named or blurred.
+
+Brief: `Orchestrator/briefs/2026-12-06-draft-board.md`
+
+## 2026-12-06 — Three journeys as one visual
+Xiao: the mapped trips should be a visual. Show what an occasion journey looks like, what a price-sensitive journey looks like, and what a product-type journey looks like. Illustrations are fine.
+
+Brief: `Orchestrator/briefs/2026-12-06-three-journeys.md`
+
+## 2026-12-04 — Process is the next kicker
+Xiao: the next section uses a kicker, in the left-hand nav. Call it Process. The details of how we started sit under it.
+
+Brief: `Orchestrator/briefs/2026-12-04-process-kicker.md`
+
+## 2026-12-04 — A kicker sits one step above its content
+Xiao: the space between Overview and Evolving search is too big compared with Overview and Problem. Close it, and use that spacing for every kicker and the content that follows.
+
+Brief: `Orchestrator/briefs/2026-12-04-kicker-gap.md`
+
+## 2026-12-04 — Paired stage is the case visual
+Xiao: the phone and the Excel are one visual. Same format as the hero: dark green, left and right with a tiny overlap, and a one-liner. Set that as the pattern for every project.
+
+Brief: `Orchestrator/briefs/2026-12-04-paired-stage.md`
+
+## 2026-12-04 — Overview pillars in two stacks
+Xiao: try the four pillars a little wider, stacked as a square. Problem over Solution, Role over Impact.
+
+Brief: `Orchestrator/briefs/2026-12-04-pillar-two-stack.md`
+
+## 2026-12-03 — Liquidity opening, shells not a grid
+Xiao: the grid outline plus the title and subheader feels messy. Clean it up. Add a visual like the coworker’s rounded cards. Placeholder until he brings assets.
+
+Brief: `Orchestrator/briefs/2026-12-03-opening-shells.md`
+
+
+## 2026-12-03 — Park the zoomed-out stand-in
+Xiao: use it on his case studies when it comes time. Keep it in the notes. Do not draw one yet.
+
+Brief: `Orchestrator/briefs/2026-12-03-zoomed-out-asset.md`
+
+## 2026-12-03 — Zoomed-out stand-in for a missing asset
+Xiao likes the coworker's trick: when the real file cannot be shown, a zoomed-out drawing stands in for it. Screenshot of a workshop board and a research doc. He asked if it makes sense. Do not draw one until he names a slot.
+
+Brief: `Orchestrator/briefs/2026-12-03-zoomed-out-asset.md`
+
+
+## 2026-12-03 — The goal should read as integration
+Xiao: the goal is unclear. It shows nested features, and it is hard to tell that the main idea is integrating.
+
+Brief: `Orchestrator/briefs/2026-12-03-ads-nav-silo.md`
+
+## 2026-12-03 — Show the silo opening into Ads Manager
+Xiao: Ads Manager was where businesses created and managed ads. In alpha and beta, marketing messages had their own tab, and overview, ads reporting, and audiences were nested inside it. Every other tab was ads. The goal is to integrate marketing messages into all of Ads Manager: creation with campaigns, metrics in ads reporting, audiences for both ads targeting and subscriber uploaders, and account overview for every strategy.
+
+Brief: `Orchestrator/briefs/2026-12-03-ads-nav-silo.md`
+
+## 2026-11-19 — About band is a full screen
+Xiao: the band should not sit on the hero. Give it a full screen of its own, then space before the projects. Mix app icons into the text, shaded with the two greens, not the companies’ colors.
+
+Brief: `Orchestrator/briefs/2026-11-19-about-band.md`
+
+## 2026-11-19 — About band before the work
+Xiao wonders about a section between the hero and selected work: companies, design ideology, and who he is as a person. Show some personality. Propose first.
+
+Brief: `Orchestrator/briefs/2026-11-19-about-band.md`
+
+## 2026-11-19 — How the two Liquidity chapters sit
+Xiao: Liquidity is the program. Budget comprehension and reporting split off from it. He is unsure about tabs. Ideate, then wait.
+
+Brief: `Orchestrator/briefs/2026-11-19-liquidity-two-chapters.md`
+
+## 2026-11-18 — Designed for a phone, not scaled
+Xiao: "i know the website currently scales but i want the mobile version to be designed specifically to be mobile friendly rather than just the smaller version of the desktop webpage"
+
+Brief: `Orchestrator/briefs/2026-11-18-phone-layout.md`
+Spec: `Designer/mobile-spec.md`
+
+## 2026-11-18 — A mobile-friendly version of the site
+Xiao: "i need the design agent to spin up a moble friendly version of my website."
+
+Brief: `Orchestrator/briefs/2026-11-18-mobile.md`
+Spec: `Designer/mobile-spec.md`
+
 ## 2026-11-10 — The first phone looks like a chat message
 Xiao: make the first phone screen look like a message from WhatsApp.
 

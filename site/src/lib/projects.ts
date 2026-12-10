@@ -13,14 +13,14 @@ export const projects: Project[] = [
     slug: "marketing-message-liquidity",
     title: "Marketing Message Liquidity",
     subtitle:
-      "Integrating marketing messages into ads creation so Meta’s optimizations could acquire and retain under one budget",
+      "Integrating marketing messages into Ads Manager and ads creation, so more strategies can run on one budget",
     description:
       "I was a senior designer on the end-to-end with a Design Lead, then led budget comprehension and reporting after testing showed advertisers did not understand a shared, optimized budget.",
     company: "Meta",
     year: "2022–2024",
     imageText: ["Marketing", "Message", "Liquidity"],
-    role: "Senior Product Designer — e2e with Design Lead; then budget comprehension and reporting",
-    team: "Marketing Messages, with a Design Lead; later the ads reporting and metrics teams",
+    role: "Senior Product Designer",
+    team: "Business Messaging Liquidity",
     timeline: "Q4 2022 – Q3 2024",
     heroImage: "/images/work/mml-hero.jpg",
     cardImage: "/images/work/mml-chat.jpg",
@@ -31,17 +31,18 @@ export const projects: Project[] = [
     cardSummary:
       "Marketing messages inside ads creation, so acquiring customers and bringing them back share one budget.",
     metric: {
-      value: "$1.4B",
-      label: "additional revenue projected by 2026",
+      value: "$3.5B",
+      label: "incremental revenue hypothesized by 2030",
     },
+    premiere: "2026-12-11T23:59:59-08:00",
   },
   {
     slug: "driver-tipping-walmart",
     title: "Driver Tipping at Walmart",
     subtitle:
-      "Move tipping to checkout so Spark drivers get paid, and customers know it is only for grocery delivery",
+      "A stronger fleet, so drivers feel rewarded and customers get a professional delivery",
     description:
-      "Post-delivery tips were getting lost. I designed tipping at checkout for Spark grocery delivery — 100% to the driver, and only on the grocery cart in an app that mixed store and fulfillment orders.",
+      "Tipping moved into Walmart checkout for grocery delivery. All of it goes to the driver. The cart could also hold a warehouse order, and the tip did not apply to that.",
     company: "Walmart",
     year: "2020–2021",
     imageText: ["Driver", "Tipping"],
@@ -53,6 +54,7 @@ export const projects: Project[] = [
     cardFocus: "88% center",
     featured: true,
     order: 2,
+    header: "quad",
     cardRole: "Designer",
     cardSummary:
       "Tipping at checkout for Spark grocery delivery, paid entirely to the driver.",
@@ -79,6 +81,7 @@ export const projects: Project[] = [
     cardFocus: "72% center",
     featured: true,
     order: 3,
+    header: "quad",
     cardRole: "Designer",
     cardSummary:
       "Personalize search on Walmart.com, including Top Picks and Shop By.",
@@ -102,12 +105,30 @@ export const projects: Project[] = [
     timeline: "Assignment after Liquidity launched",
     heroImage: "/images/work/scaling-mm-hero.jpg",
     featured: false,
+    header: "quad",
     order: 4,
   },
 ];
 
+const UNLISTED = new Set(["scaling-marketing-messages"]);
+
+export function isListed(slug: string): boolean {
+  return !UNLISTED.has(slug);
+}
+
 export function getFeaturedProjects(): Project[] {
-  return projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
+  return projects
+    .filter((p) => p.featured && isListed(p.slug))
+    .sort((a, b) => a.order - b.order);
+}
+
+/** Local review list. Production listings stay featured-only. */
+export function getReviewProjects(): Project[] {
+  const list =
+    process.env.NODE_ENV === "development"
+      ? projects
+      : projects.filter((p) => p.featured);
+  return list.filter((p) => isListed(p.slug)).sort((a, b) => a.order - b.order);
 }
 
 export function getProject(slug: string): Project | undefined {

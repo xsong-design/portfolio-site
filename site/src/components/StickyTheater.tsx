@@ -3,6 +3,10 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import PhoneWork from "@/components/PhoneWork";
+import { screenFor } from "@/components/CaseFacts";
+import { PremiereCountdown } from "@/components/PasswordGate";
+import { ScreenStage } from "@/components/VisualStage";
 import type { Project } from "@/lib/projects";
 
 interface StickyTheaterProps {
@@ -28,6 +32,19 @@ export default function StickyTheater({ projects }: StickyTheaterProps) {
   }, []);
 
   const pinned = stage && !prefersReduced;
+
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id.startsWith("project-")) return;
+    const slug = decodeURIComponent(id.slice("project-".length));
+    if (window.matchMedia("(max-width: 639px)").matches) {
+      document
+        .querySelector(`[data-project="${CSS.escape(slug)}"]`)
+        ?.scrollIntoView({ block: "center", inline: "start" });
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ block: "start" });
+  }, [pinned]);
 
   useEffect(() => {
     if (!pinned) return;
@@ -68,21 +85,33 @@ export default function StickyTheater({ projects }: StickyTheaterProps) {
 
   if (!pinned) {
     return (
-      <div className="page-pad py-10 md:py-16 space-y-16 md:space-y-24">
-        {projects.map((project, i) => (
-          <ProjectSlide key={project.slug} project={project} index={i} flow />
-        ))}
-      </div>
+      <>
+        <div className="sm:hidden">
+          <PhoneWork projects={projects} />
+        </div>
+        <div className="hidden page-pad py-10 sm:block md:py-16 space-y-16 md:space-y-24">
+          {projects.map((project, i) => (
+            <ProjectSlide key={project.slug} project={project} index={i} flow />
+          ))}
+        </div>
+      </>
     );
   }
 
   return (
-    <div
-      ref={theaterRef}
-      className="relative"
-      style={{ height: `${(projects.length + 1) * 100}vh` }}
-      aria-label="Selected projects"
-    >
+    <>
+      <div className="sm:hidden">
+        <PhoneWork projects={projects} />
+      </div>
+      <div className="relative hidden sm:block" ref={theaterRef} style={{ height: `${(projects.length + 1) * 100}vh` }} aria-label="Selected projects">
+      {projects.map((project, i) => (
+        <div
+          key={project.slug}
+          id={`project-${project.slug}`}
+          className="absolute left-0 h-px w-px"
+          style={{ top: `${(i / (projects.length + 1)) * 100}%` }}
+        />
+      ))}
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {projects.map((project, i) => {
           const isActive = i === activeIndex;
@@ -135,6 +164,7 @@ export default function StickyTheater({ projects }: StickyTheaterProps) {
         ))}
       </div>
     </div>
+    </>
   );
 }
 
@@ -154,6 +184,7 @@ function ProjectSlide({
   flow?: boolean;
 }) {
   const indexStr = String(index + 1).padStart(2, "0");
+  const screen = screenFor(project.slug);
   const imageEnter = flow ? 0 : active ? 0 : exiting ? -56 : 72;
   const textEnter = flow ? 0 : active ? 0 : exiting ? -16 : -28;
   const imageDrift = !flow && active ? (0.5 - progress) * 40 : 0;
@@ -176,7 +207,7 @@ function ProjectSlide({
           {indexStr}
         </p>
         <Link
-          href={`/work/${project.slug}`}
+          href={`/work/${project.slug}#from=home`}
           className="mt-2 block font-display text-[clamp(1.75rem,2.8vw,2.65rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-text transition-colors duration-300 hover:text-accent-text"
           data-hover
           tabIndex={active || flow ? 0 : -1}
@@ -186,6 +217,7 @@ function ProjectSlide({
         <p className="mt-4 text-[0.9375rem] font-medium leading-snug text-text">
           {project.company}
         </p>
+        {project.premiere ? <PremiereCountdown className="mt-5 max-w-[18rem]" /> : null}
         <p className="mt-5 text-[0.9375rem] leading-[1.6] text-text-secondary">
           {project.cardSummary ?? project.description}
         </p>
@@ -206,7 +238,7 @@ function ProjectSlide({
 
   const image = (
     <motion.div
-      className="relative z-10 h-[clamp(8.5rem,30svh,16rem)] w-full sm:ml-[-2rem] sm:h-72 sm:w-[calc(100%+2rem)] md:ml-[-2.5rem] md:h-[min(80svh,calc(100svh-6.5rem))] md:w-[calc(100%+2.5rem)]"
+      className="stage-image"
       initial={false}
       animate={{ x: imageEnter }}
       transition={
@@ -216,18 +248,24 @@ function ProjectSlide({
       }
     >
       <div className="absolute inset-0" style={{ transform: `translate3d(${imageDrift}px, 0, 0)` }}>
-      <div
-        aria-hidden
-        className="absolute -bottom-3 -left-4 z-0 hidden h-16 w-28 bg-accent/40 sm:block"
-      />
+      <div className="stage-sage" aria-hidden />
       <Link
-        href={`/work/${project.slug}`}
-        className="group absolute inset-0 z-10 block overflow-hidden bg-text md:right-0"
+        href={`/work/${project.slug}#from=home`}
+        className="group absolute inset-0 z-10 block md:right-0"
         data-hover
         tabIndex={active || flow ? 0 : -1}
         aria-label={project.title}
       >
-        {project.cardImage ? (
+        {screen ? (
+          <ScreenStage
+            company={project.company}
+            src={screen.src}
+            alt={screen.alt}
+            phone={screen.phone}
+            phones={screen.phones}
+            aside={screen.aside}
+          />
+        ) : project.cardImage ? (
           <img
             src={project.cardImage}
             alt=""
@@ -256,6 +294,7 @@ function ProjectSlide({
 
   return (
     <div
+      id={flow ? `project-${project.slug}` : undefined}
       className={
         flow
           ? "grid grid-cols-1 items-center gap-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-0"

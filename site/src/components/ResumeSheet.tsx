@@ -101,8 +101,8 @@ export default function ResumeSheet() {
             >
               <p>
                 Supported the end-to-end integration of WhatsApp marketing
-                messages into ads creation in Ads Manager, projected to add{" "}
-                <Mark>$1.4B in revenue by 2026</Mark>.
+                messages into ads creation in Ads Manager, hypothesized at{" "}
+                <Mark>$3.5B in incremental revenue by 2030</Mark>.
               </p>
               <p>
                 Joined a small design team for the opening sprint, then led{" "}

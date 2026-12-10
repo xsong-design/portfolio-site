@@ -15,7 +15,11 @@ export interface ProjectFrontmatter {
   company: string;
   year: string;
   role: string;
+  /** Scope lines under the primary role. Omit for a single line. */
+  roleDetails?: string[];
   team: string;
+  /** Partner groups under the primary team name. Omit for a single line. */
+  teamPartners?: string[];
   timeline: string;
   heroImage: string;
   slug: string;
@@ -32,6 +36,10 @@ export interface ProjectFrontmatter {
   cardImage?: string;
   /** Where object-cover keeps the picture inside the homepage frame. */
   cardFocus?: string;
+  /** "quad" replaces role, team, timeline, and company with problem, solution, role, and impact. */
+  header?: "quad";
+  /** Public date lockup. The study body stays closed until this passes. */
+  premiere?: string;
 }
 
 export interface Project {
@@ -130,9 +138,11 @@ export function getAdjacentProjects(
   const current = all.find((p) => p.frontmatter.slug === slug);
   if (!current) return { prev: null, next: null };
 
-  const projects = current.frontmatter.featured
-    ? all.filter((p) => p.frontmatter.featured)
-    : all;
+  const visible = all.filter((p) => p.frontmatter.slug !== "scaling-marketing-messages");
+  const projects =
+    process.env.NODE_ENV === "development" || !current.frontmatter.featured
+      ? visible
+      : visible.filter((p) => p.frontmatter.featured);
   const currentIndex = projects.findIndex((p) => p.frontmatter.slug === slug);
 
   if (currentIndex === -1) return { prev: null, next: null };

@@ -2,6 +2,25 @@
 
 Append-only. Newest at the top. Filled by the Orchestrator from Xiao's feedback.
 
+## 2026-12-03 — designedbyxiao.com restored
+Xiao verified Namecheap WHOIS. Domain back.
+
+## 2026-12-03 — designedbyxiao.com down (WHOIS)
+Namecheap replaced nameservers with `failed-whois-verification.namecheap.com` / `verify-contact-details.namecheap.com`. Domain not expired (2027-11-12). Vercel app still 200: https://portfolio-site-flame-theta-60.vercel.app. Next: Xiao verifies Namecheap WHOIS email, then restore DNS A → Vercel.
+
+## 2026-11-11 — designedbyxiao.com live
+Apex DNS → Vercel. HTTP 200, title “xiao song. — product designer”, coming-soon content. HTTPS cert still issuing from this check. `www` not set. Brief: `Orchestrator/briefs/2026-11-11-designedbyxiao.md`
+
+## 2026-11-11 — designedbyxiao.com purchased
+Xiao paid on Namecheap. Next: Vercel project → Settings → Domains → add `designedbyxiao.com` (+ `www` redirect). Then Namecheap Advanced DNS from Vercel’s records. Brief: `Orchestrator/briefs/2026-11-11-designedbyxiao.md`
+
+## 2026-11-11 — Buy a domain (Hobby)
+Xiao has not bought a domain. Stay off Vercel Pro. Prefer Namecheap `.design`. Check: `xiaosong.design` / `xsong.design`. Brief: `Orchestrator/briefs/2026-11-11-buy-domain.md`
+
+## 2026-11-11 — Production live (WIP)
+URL: https://portfolio-site-flame-theta-60.vercel.app
+Commit d90cbd0. Coming soon + resume. Hobby.
+
 ## 2026-11-11 — Xiao is in Vercel (old CLI deploy)
 Screenshot: temporary-flying-mesa, Ready, 72d ago, source `_ vercel deploy`. Not Git. Next: GitHub repo + Root Directory `site`, then push current WIP.
 

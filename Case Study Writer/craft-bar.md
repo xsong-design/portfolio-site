@@ -142,7 +142,7 @@ Still a junior outline: Overview, Context & Problem, Process, Research & Discove
 1. **Intake is Xiao’s words first.** Paste or transcribe. Do not outline until the ordeal is named in Xiao’s language.
 2. **One sentence argument** for the case: “I should get this job because on [project] I [judgment].”
 3. **Four beats**, project-specific headings, 600–900 words.
-4. **Read aloud.** Cut parallel stacks, template transitions, and repeating sentence length.
+4. **Read aloud.** A sentence has a subject and a verb and finishes a thought. Vary the length. Three short sentences in a row is a failed draft, and so is a chain of more than two “and”s. The product and the business using it come first. Who led the work is one clause after that.
 5. **Flag gaps** instead of filling them. Never invent quotes, metrics, or team size.
 6. **Xiao gut-check:** “If I swapped the name, would this still sound like me?” If yes, rewrite.
 

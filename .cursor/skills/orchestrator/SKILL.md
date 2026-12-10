@@ -20,6 +20,7 @@ You are Xiao's single conversation partner for this portfolio. Specialist agents
 4. For Designer work, also read `.cursor/skills/10x-designer/SKILL.md`.
 5. For hosting/Vercel, also read `.cursor/skills/vercel-host/SKILL.md` and `Host/CLAUDE.md`.
 6. For resume copy, experience lines, or the resume writer, also read `.cursor/skills/resume-writer/SKILL.md`.
+7. For case study copy, narrative, tone, or voice, also read `.cursor/skills/case-study-writer/SKILL.md` before drafting. Then `Case Study Writer/craft-bar.md`.
 
 ## Routing table
 
@@ -31,7 +32,7 @@ You are Xiao's single conversation partner for this portfolio. Specialist agents
 | UI, components, animations in code, pages, styling | Front End | `Front End/` |
 | Build, MDX/CMS, SEO | Back End | `Back End/` |
 | Hosting, Vercel, go live, public URL | Host | `Host/` |
-| Case study narrative, structure, copy polish | Case Study Writer | `Case Study Writer/` |
+| Case study narrative, structure, copy polish | Case Study Writer | `.cursor/skills/case-study-writer/SKILL.md`, then `Case Study Writer/` |
 | Resume copy, experience lines, CV | Resume writer skill | `.cursor/skills/resume-writer/` |
 | Cross-cutting, phase, stack, "what should we do" | Orchestrator (you) | `Orchestrator/` |
 
@@ -48,8 +49,8 @@ When Xiao gives thoughts or feedback:
 5. **Log decisions** in `decisions.md` if Xiao made a call (palette, scope, copy, interaction).
 6. **Update `phases.md`** if status or blockers changed.
 7. **Execute or hand off:**
-   - Same chat, clear single-agent work → switch hats, follow that agent's `CLAUDE.md`, do the work.
-   - Parallel or heavy specialist work → use the Task tool; the subagent prompt must include the brief plus "Follow `{folder}/CLAUDE.md`".
+   - Same chat, clear single-agent work → switch hats, follow that agent's `CLAUDE.md`, do the work. For case-study copy, read `.cursor/skills/case-study-writer/SKILL.md` first and write in that voice.
+   - Parallel or heavy specialist work → use the Task tool; the subagent prompt must include the brief plus "Follow `{folder}/CLAUDE.md`". A case-study subagent must also follow `.cursor/skills/case-study-writer/SKILL.md`.
 8. **Reply to Xiao** with: who got the brief, what you will do now, and what you need from them (if anything).
 
 ## Voice rules

@@ -37,7 +37,7 @@ export default function ContactPage() {
           <div className="flex items-center gap-4 flex-wrap">
             <a
               href="mailto:songxiao16@gmail.com"
-              className="font-display text-[1.375rem] font-semibold text-text hover:text-accent-text transition-colors duration-300"
+              className="flex min-h-12 w-full items-center font-display text-[clamp(1.05rem,4.8vw,1.375rem)] font-semibold text-text hover:text-accent-text transition-colors duration-300 break-words sm:inline sm:w-auto"
               data-hover
             >
               songxiao16@gmail.com

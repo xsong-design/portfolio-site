@@ -2,6 +2,11 @@
 
 Append-only. Newest at the top.
 
+## 2026-11-19 — Start the case-study skill
+Xiao: have the orchestrator start the case-study skill for future iterations.
+
+Brief: `Orchestrator/briefs/2026-11-19-start-case-study-skill.md`
+
 ## 2026-11-02 — Three heroes; Scaling MM not public yet
 Brief: `Orchestrator/briefs/2026-11-02-heroes-not-scaling.md`
 

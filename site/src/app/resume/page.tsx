@@ -10,8 +10,21 @@ export const metadata = generatePageMetadata({
 
 export default function ResumePage() {
   return (
-    <main className="resume-page pt-32 pb-24 page-pad">
-      <div className="no-print flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
+    <main className="resume-page page-pad pb-28 pt-24 sm:pb-24 sm:pt-32">
+      <div className="mb-8 sm:hidden">
+        <h1 className="font-mono text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-text-muted">
+          resume
+        </h1>
+      </div>
+      <a
+        href="/xiao-song-resume.pdf"
+        download
+        className="phone-download no-print fixed inset-x-[var(--page-pad)] z-30 flex h-12 items-center justify-center bg-accent-text font-mono text-[0.625rem] font-medium tracking-[0.14em] uppercase text-bg sm:hidden"
+        style={{ bottom: "calc(3.5rem + env(safe-area-inset-bottom))" }}
+      >
+        Download PDF
+      </a>
+      <div className="no-print mb-14 hidden sm:flex sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="font-mono text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-text-muted mb-6">
               resume
