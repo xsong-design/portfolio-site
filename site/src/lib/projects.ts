@@ -34,7 +34,7 @@ export const projects: Project[] = [
       value: "$3.5B",
       label: "incremental revenue hypothesized by 2030",
     },
-    premiere: "2026-12-13T23:59:59-08:00",
+    premiere: "2026-12-14T23:59:59-08:00",
   },
   {
     slug: "driver-tipping-walmart",
