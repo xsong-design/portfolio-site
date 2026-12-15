@@ -5,6 +5,7 @@ import { CompaniesLine } from "@/components/AboutBand";
 import HeroSection from "@/components/HeroSection";
 import StickyTheater from "@/components/StickyTheater";
 import ComingSoonTheater from "@/components/ComingSoonTheater";
+import ComingNext from "@/components/ComingNext";
 import SectionDivider from "@/components/SectionDivider";
 import ScrollReveal from "@/components/ScrollReveal";
 import { getReviewProjects } from "@/lib/projects";
@@ -41,6 +42,7 @@ export default function Home() {
       ) : (
         <>
           <StickyTheater projects={getReviewProjects()} />
+          <ComingNext />
         </>
       )}
       </div>

@@ -131,8 +131,16 @@ function useCountdown(until: number) {
   };
 }
 
-export function PremiereCountdown({ className = "" }: { className?: string }) {
-  const left = useCountdown(LIQUIDITY_PREMIERE_AT);
+export function Countdown({
+  until,
+  kicker,
+  className = "",
+}: {
+  until: number;
+  kicker: string;
+  className?: string;
+}) {
+  const left = useCountdown(until);
   const units = [
     ["Days", left?.days],
     ["Hours", left?.hours],
@@ -146,9 +154,9 @@ export function PremiereCountdown({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <p className="mb-3 font-mono text-[0.5625rem] font-medium tracking-[0.16em] uppercase text-accent">
-        Case study coming
+        {kicker}
       </p>
-      <div className="grid grid-cols-4 gap-x-3" role="timer" aria-label={`Case study coming. ${label}`}>
+      <div className="grid grid-cols-4 gap-x-3" role="timer" aria-label={`${kicker}. ${label}`}>
         {units.map(([name, value]) => (
           <div key={name}>
             <p className="font-display text-[clamp(1.35rem,2vw,1.75rem)] font-semibold leading-none tracking-[-0.04em] text-accent-text tabular-nums">
@@ -162,6 +170,10 @@ export function PremiereCountdown({ className = "" }: { className?: string }) {
       </div>
     </div>
   );
+}
+
+export function PremiereCountdown({ className = "" }: { className?: string }) {
+  return <Countdown until={LIQUIDITY_PREMIERE_AT} kicker="Case study coming" className={className} />;
 }
 
 export function PremiereGate() {
