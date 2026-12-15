@@ -1,5 +1,19 @@
 import type { ReactNode } from "react";
+import { Countdown } from "@/components/PasswordGate";
 import { LineMark, VisualStage } from "@/components/VisualStage";
+
+const FULFILLMENT_AT = Date.parse("2026-12-22T06:00:00-08:00");
+
+function FulfillmentTimer() {
+  return (
+    <Countdown
+      until={FULFILLMENT_AT}
+      kicker="Case study coming"
+      tone="onDark"
+      className="w-full max-w-[18rem]"
+    />
+  );
+}
 
 type Cell = { kicker: string; text?: ReactNode; lines?: ReactNode[] };
 
@@ -15,6 +29,7 @@ const openings: Record<
     mark?: string;
     phones?: { src: string; alt: string }[];
     aside?: ReactNode;
+    drawing?: ReactNode;
   }
 > = {
   "marketing-message-liquidity": {
@@ -107,6 +122,39 @@ const openings: Record<
             through better deliveries.
           </>
         ),
+      },
+    ],
+  },
+  "walmart-fulfillment": {
+    alt: "A countdown on the green stage until the Walmart fulfillment case study opens.",
+    drawing: (
+      <div className="flex h-full items-center justify-center">
+        <FulfillmentTimer />
+      </div>
+    ),
+    aside: <FulfillmentTimer />,
+    line: (
+      <>
+        One experience for <LineMark>grocery</LineMark> and the rest of Walmart. Stores fulfill{" "}
+        <LineMark>more of the order</LineMark>.
+      </>
+    ),
+    cells: [
+      {
+        kicker: "Problem",
+        text: "Grocery and the rest of Walmart’s online shop lived in two apps. A shopper could not move through both in one trip.",
+      },
+      {
+        kicker: "Solution",
+        text: "Project Glass joined the two apps into one end-to-end experience. The store became a fulfillment hub for a wider catalog, so Walmart could compete with Amazon.",
+      },
+      {
+        kicker: "Role",
+        text: "I was the design lead across the funnel. A shopper’s primary address decided the fulfillment options, the inventory, and the features they saw.",
+      },
+      {
+        kicker: "Impact",
+        text: "The aim was more inventory in one experience, fulfilled from the store.",
       },
     ],
   },

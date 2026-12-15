@@ -64,6 +64,7 @@ export default function PhoneWork({ projects }: { projects: Project[] }) {
                     phone={screen.phone}
                     phones={screen.phones}
                     aside={screen.aside}
+                    drawing={screen.drawing}
                   />
                 ) : project.cardImage ? (
                   <img
@@ -87,7 +88,7 @@ export default function PhoneWork({ projects }: { projects: Project[] }) {
             <p className="mt-1 font-display text-[1.35rem] font-semibold leading-[1.15] tracking-[-0.02em] text-text">
               {project.title}
             </p>
-            {project.premiere ? (
+            {project.premiere && !screen?.drawing ? (
               <PremiereCountdown className="mt-3" until={Date.parse(project.premiere)} />
             ) : null}
             <p className="mt-2 text-[0.875rem] leading-snug text-text-secondary">

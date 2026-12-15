@@ -188,7 +188,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </>
       ) : null}
       {frontmatter.premiere ? (
-        <PremiereGate />
+        <PremiereGate until={Date.parse(frontmatter.premiere)} />
       ) : (
         <>
           <StudyGate eyebrow={frontmatter.company} />

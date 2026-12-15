@@ -135,10 +135,12 @@ export function Countdown({
   until,
   kicker,
   className = "",
+  tone = "ink",
 }: {
   until: number;
   kicker: string;
   className?: string;
+  tone?: "ink" | "onDark";
 }) {
   const left = useCountdown(until);
   const units = [
@@ -150,19 +152,21 @@ export function Countdown({
   const label = left
     ? `${left.days} days, ${left.hours} hours, ${left.minutes} minutes, and ${left.seconds} seconds remaining`
     : "Countdown";
+  const kickerColor = tone === "onDark" ? "text-[#C6E3BE]" : "text-accent";
+  const numberColor = tone === "onDark" ? "text-[#E7E4DC]" : "text-accent-text";
 
   return (
     <div className={className}>
-      <p className="mb-3 font-mono text-[0.5625rem] font-medium tracking-[0.16em] uppercase text-accent">
+      <p className={`mb-3 font-mono text-[0.5625rem] font-medium tracking-[0.16em] uppercase ${kickerColor}`}>
         {kicker}
       </p>
       <div className="grid grid-cols-4 gap-x-3" role="timer" aria-label={`${kicker}. ${label}`}>
         {units.map(([name, value]) => (
           <div key={name}>
-            <p className="font-display text-[clamp(1.35rem,2vw,1.75rem)] font-semibold leading-none tracking-[-0.04em] text-accent-text tabular-nums">
+            <p className={`font-display text-[clamp(1.35rem,2vw,1.75rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums ${numberColor}`}>
               {value == null ? "—" : pad(value)}
             </p>
-            <p className="mt-1.5 font-mono text-[0.5625rem] font-medium tracking-[0.12em] uppercase text-accent">
+            <p className={`mt-1.5 font-mono text-[0.5625rem] font-medium tracking-[0.12em] uppercase ${kickerColor}`}>
               {name}
             </p>
           </div>
@@ -182,8 +186,8 @@ export function PremiereCountdown({
   return <Countdown until={until} kicker="Case study coming" className={className} />;
 }
 
-export function PremiereGate() {
-  const left = useCountdown(LIQUIDITY_PREMIERE_AT);
+export function PremiereGate({ until = LIQUIDITY_PREMIERE_AT }: { until?: number }) {
+  const left = useCountdown(until);
   const units = [
     ["Days", left?.days],
     ["Hours", left?.hours],

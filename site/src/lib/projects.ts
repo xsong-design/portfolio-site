@@ -93,21 +93,22 @@ export const projects: Project[] = [
     slug: "walmart-fulfillment",
     title: "Walmart fulfillment",
     subtitle:
-      "Fulfillment in the app across pickup, warehouse shipment, and store delivery",
+      "Project Glass joined grocery and online shopping into one experience, fulfilled from the store",
     description:
-      "Fulfillment in the app across pickup, warehouse shipment, and store delivery, so a shopper could see whether an item came from a store or a warehouse.",
+      "Design lead across the funnel. A shopper’s primary address decided the fulfillment options, the inventory, and the features they saw.",
     company: "Walmart",
     year: "2019–2021",
     imageText: ["Walmart", "Fulfillment"],
-    role: "Sr. Product Designer",
+    role: "Design lead",
     team: "Fulfillment",
     timeline: "July 2019 – August 2021",
     heroImage: "/images/logos/walmart-app.svg",
     featured: true,
     order: 4,
-    cardRole: "Sr. Product Designer",
+    header: "quad",
+    cardRole: "Design lead",
     cardSummary:
-      "Fulfillment in the app across pickup, warehouse shipment, and store delivery.",
+      "Project Glass joined grocery and online shopping into one experience, fulfilled from the store.",
     premiere: "2026-12-22T06:00:00-08:00",
   },
   {
