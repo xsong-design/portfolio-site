@@ -172,8 +172,14 @@ export function Countdown({
   );
 }
 
-export function PremiereCountdown({ className = "" }: { className?: string }) {
-  return <Countdown until={LIQUIDITY_PREMIERE_AT} kicker="Case study coming" className={className} />;
+export function PremiereCountdown({
+  className = "",
+  until = LIQUIDITY_PREMIERE_AT,
+}: {
+  className?: string;
+  until?: number;
+}) {
+  return <Countdown until={until} kicker="Case study coming" className={className} />;
 }
 
 export function PremiereGate() {

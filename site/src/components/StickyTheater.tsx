@@ -217,7 +217,9 @@ function ProjectSlide({
         <p className="mt-4 text-[0.9375rem] font-medium leading-snug text-text">
           {project.company}
         </p>
-        {project.premiere ? <PremiereCountdown className="mt-5 max-w-[18rem]" /> : null}
+        {project.premiere ? (
+          <PremiereCountdown className="mt-5 max-w-[18rem]" until={Date.parse(project.premiere)} />
+        ) : null}
         <p className="mt-5 text-[0.9375rem] leading-[1.6] text-text-secondary">
           {project.cardSummary ?? project.description}
         </p>

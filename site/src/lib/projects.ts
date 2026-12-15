@@ -90,6 +90,27 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "walmart-fulfillment",
+    title: "Walmart fulfillment",
+    subtitle:
+      "Fulfillment in the app across pickup, warehouse shipment, and store delivery",
+    description:
+      "Fulfillment in the app across pickup, warehouse shipment, and store delivery, so a shopper could see whether an item came from a store or a warehouse.",
+    company: "Walmart",
+    year: "2019–2021",
+    imageText: ["Walmart", "Fulfillment"],
+    role: "Sr. Product Designer",
+    team: "Fulfillment",
+    timeline: "July 2019 – August 2021",
+    heroImage: "/images/logos/walmart-app.svg",
+    featured: true,
+    order: 4,
+    cardRole: "Sr. Product Designer",
+    cardSummary:
+      "Fulfillment in the app across pickup, warehouse shipment, and store delivery.",
+    premiere: "2026-12-22T06:00:00-08:00",
+  },
+  {
     slug: "scaling-marketing-messages",
     title: "Scaling Marketing Messages",
     subtitle:
@@ -105,7 +126,7 @@ export const projects: Project[] = [
     heroImage: "/images/work/scaling-mm-hero.jpg",
     featured: false,
     header: "quad",
-    order: 4,
+    order: 5,
   },
 ];
 

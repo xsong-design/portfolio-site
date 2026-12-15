@@ -136,7 +136,9 @@ export default function ProjectCard({
                   }}
                 />
               </h3>
-              {project.premiere ? <PremiereCountdown className="mt-3" /> : null}
+              {project.premiere ? (
+                <PremiereCountdown className="mt-3" until={Date.parse(project.premiere)} />
+              ) : null}
               <p className="mt-[0.625rem] text-sm leading-[1.55] text-text-secondary">
                 {project.cardSummary ?? project.description}
               </p>
