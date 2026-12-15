@@ -93,7 +93,7 @@ export const projects: Project[] = [
     slug: "walmart-fulfillment",
     title: "Walmart fulfillment",
     subtitle:
-      "Project Glass merged the grocery app and Walmart.com into one storefront",
+      "Without where a shopper lived, the full inventory could not show what was relevant",
     description:
       "Design lead across the funnel. A shopper’s primary address decided the fulfillment options, the inventory, and the features they saw.",
     company: "Walmart",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     header: "quad",
     cardRole: "Design lead",
     cardSummary:
-      "Project Glass merged the grocery app and Walmart.com into one storefront.",
+      "Without where a shopper lived, the full inventory could not show what was relevant.",
     premiere: "2026-12-22T06:00:00-08:00",
   },
   {

@@ -129,14 +129,14 @@ const openings: Record<
     ],
     line: (
       <>
-        The <LineMark>grocery app</LineMark> and Walmart.com became{" "}
-        <LineMark>one storefront</LineMark>.
+        Without <LineMark>where a shopper lived</LineMark>, the full inventory could not show what was{" "}
+        <LineMark>relevant</LineMark>.
       </>
     ),
     cells: [
       {
         kicker: "Problem",
-        text: "The grocery app showed about 120,000 store items. The rest of the online catalog stayed in the Walmart.com app.",
+        text: "Project Glass put the full inventory in one app. Without knowing where a shopper lived, there was no accurate way to show what was relevant to them.",
       },
       {
         kicker: "Solution",
