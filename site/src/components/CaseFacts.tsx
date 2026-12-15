@@ -1,19 +1,5 @@
 import type { ReactNode } from "react";
-import { Countdown } from "@/components/PasswordGate";
 import { LineMark, VisualStage } from "@/components/VisualStage";
-
-const FULFILLMENT_AT = Date.parse("2026-12-22T06:00:00-08:00");
-
-function FulfillmentTimer() {
-  return (
-    <Countdown
-      until={FULFILLMENT_AT}
-      kicker="Case study coming"
-      tone="onDark"
-      className="w-full max-w-[18rem]"
-    />
-  );
-}
 
 type Cell = { kicker: string; text?: ReactNode; lines?: ReactNode[] };
 
@@ -126,13 +112,21 @@ const openings: Record<
     ],
   },
   "walmart-fulfillment": {
-    alt: "A countdown on the green stage until the Walmart fulfillment case study opens.",
-    drawing: (
-      <div className="flex h-full items-center justify-center">
-        <FulfillmentTimer />
-      </div>
-    ),
-    aside: <FulfillmentTimer />,
+    alt: "Three Walmart screens. Shipping, the shop home, and delivery from a nearby supercenter.",
+    phones: [
+      {
+        src: "/images/work/fulfillment-shipping.png",
+        alt: "Shipping is selected. The note says 2-day shipping, dropped off by FedEx or UPS, and orders over $35 ship free.",
+      },
+      {
+        src: "/images/work/fulfillment-home.png",
+        alt: "The Walmart shop. Search sits above a pickup or delivery choice, then departments and general merchandise.",
+      },
+      {
+        src: "/images/work/fulfillment-delivery.png",
+        alt: "Delivery is selected. A nearby supercenter is chosen, with delivery today from 6pm to 8pm.",
+      },
+    ],
     line: (
       <>
         The <LineMark>grocery app</LineMark> and Walmart.com became{" "}
