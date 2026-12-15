@@ -23,7 +23,7 @@ export default function Home() {
           <div className="page-pad pb-4">
             <ScrollReveal>
               <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-6">
-                <h2 className="font-display text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-[0.9] tracking-[-0.03em] text-accent">
+                <h2 className="font-display text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-[0.9] tracking-[-0.03em] text-text">
                   selected work.
                 </h2>
                 {launch.wip && launch.hideWork ? (
@@ -51,7 +51,7 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-6 sm:gap-[clamp(2rem,4vw,4rem)] items-start">
           <ScrollReveal>
             <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-6">
-              <h2 className="font-display text-[1.5rem] sm:text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-[0.9] tracking-[-0.03em] text-accent">
+              <h2 className="font-display text-[1.5rem] sm:text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold leading-[0.9] tracking-[-0.03em] text-text">
                 {launch.hideAbout ? "resume." : "about."}
               </h2>
             </div>
