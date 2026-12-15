@@ -4,108 +4,35 @@ import {
   Children,
   isValidElement,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
   type ReactElement,
   type ReactNode,
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { LineMark } from "@/components/VisualStage";
 
 type Phase = "problem" | "goal";
 
-function Glyph({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" aria-hidden>
-      <path
-        d={d}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function Horn() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" aria-hidden>
-      <path d="M2.2 6.4h2.1L9.4 3.4v9.2L4.3 9.6H2.2V6.4z" fill="currentColor" />
-      <path
-        d="M10.4 5.5c.8.5 1.3 1.4 1.3 2.5s-.5 2-1.3 2.5M11.8 3.9c1.3.9 2.1 2.3 2.1 4.1s-.8 3.2-2.1 4.1"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-const ICONS = {
-  overview:
-    "M8 8.2a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2zM3.4 13.2c.6-2 2.4-3.1 4.6-3.1s4 1.1 4.6 3.1",
-  campaigns:
-    "M3 3.2h4.2v4.2H3zM8.8 3.2H13v4.2H8.8zM3 8.6h4.2V12.8H3zM8.8 8.6H13v4.2H8.8z",
-  reporting: "M3.2 12.6V8.2M6.6 12.6V5.4M10 12.6V7M13.2 12.6V3.6",
-  audiences:
-    "M5.2 7.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM10.8 6.8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM2.4 12.6c.4-1.6 1.6-2.4 2.8-2.4s2.4.8 2.8 2.4M8.6 12.6c.3-1.3 1.3-2 2.3-2s2 .7 2.3 2",
-};
-
-const COPY = {
-  problem: "Through the alpha and the beta, marketing messages had a tab of its own.",
-  goal: "That tab goes away. Campaigns holds ads and marketing messages. Reporting takes the metrics. The rest reaches Audiences and the other tabs.",
-} as const;
-
-function QuietRow({ label, icon }: { label: string; icon: keyof typeof ICONS }) {
-  return (
-    <div className="flex items-center gap-2.5 px-2.5 py-2 text-[0.8125rem] text-text">
-      <Glyph d={ICONS[icon]} />
-      <span>{label}</span>
-    </div>
-  );
-}
-
-function SpreadRow({
+function BoxRow({
   label,
-  icon,
   note,
   active,
   instant,
 }: {
   label: string;
-  icon: keyof typeof ICONS;
   note?: string;
   active: boolean;
   instant: boolean;
 }) {
   return (
-    <div className={`rounded-md ${active ? "bg-accent/10" : ""}`}>
-      <div className="flex items-center gap-2.5 px-2.5 py-2 text-[0.8125rem] text-text">
-        <Glyph d={ICONS[icon]} />
-        <span className="min-w-0 flex-1">{label}</span>
-        <AnimatePresence>
-          {active ? (
-            <motion.span
-              key="horn"
-              className="text-accent-text"
-              initial={instant ? false : { opacity: 0, scale: 0.4 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.4 }}
-              transition={{ duration: instant ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Horn />
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
-      </div>
+    <div className={`rounded-md border px-2.5 py-2 ${active ? "border-[#C6E3BE] bg-[#C6E3BE]/10" : "border-[#C8C8C2]/35"}`}>
+      <p className="font-display text-[0.8125rem] font-semibold leading-snug text-[#E7E4DC]">{label}</p>
       <AnimatePresence initial={false}>
         {active && note ? (
           <motion.p
             key="note"
-            className="overflow-hidden px-3 pb-2 pl-9 text-[0.8125rem] leading-snug text-text-secondary"
+            className="overflow-hidden pt-1 text-[0.75rem] leading-snug text-[#C8C8C2]"
             initial={instant ? false : { height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -124,61 +51,76 @@ function Panel({ phase, instant }: { phase: Phase; instant: boolean }) {
 
   return (
     <figure>
-      <p className="mb-3 font-mono text-[0.5625rem] font-medium tracking-[0.15em] uppercase text-accent-text">
+      <p className="mb-3 font-mono text-[0.5625rem] font-medium tracking-[0.15em] uppercase text-[#C6E3BE]">
         {goal ? "The goal" : "The problem"}
       </p>
-      <div className="w-full overflow-hidden rounded-xl border border-border bg-white shadow-subtle">
-        <div className="border-b border-border px-4 py-3">
-          <p className="text-[0.9375rem] font-semibold tracking-[-0.02em] text-text">
-            Ads Manager
-          </p>
-        </div>
-        <div className="px-2 py-2">
-          <QuietRow label="Account overview" icon="overview" />
-          <SpreadRow
-            label="Campaigns"
-            icon="campaigns"
-            note="Ads and marketing messages"
-            active={goal}
-            instant={instant}
-          />
-          <motion.div
-            initial={false}
-            animate={{ height: goal ? 0 : "auto", opacity: goal ? 0 : 1 }}
-            transition={{ duration: instant ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-            aria-hidden={goal}
-          >
-            <div className="flex items-center gap-2.5 rounded-md bg-accent/15 px-2.5 py-2 text-[0.8125rem] font-medium text-accent-text">
-              <Horn />
-              <span>Marketing messages</span>
-            </div>
-          </motion.div>
-          <SpreadRow
-            label="Ads reporting"
-            icon="reporting"
-            note="Marketing message metrics"
-            active={goal}
-            instant={instant}
-          />
-          <SpreadRow label="Audiences" icon="audiences" active={goal} instant={instant} />
-        </div>
+      <div className="flex w-full flex-col gap-1.5 rounded-xl border border-[#C8C8C2]/25 bg-[#243024] p-2.5">
+        <p className="px-1 font-mono text-[0.5rem] font-medium uppercase tracking-[0.14em] text-[#C6E3BE]">
+          Ads Manager
+        </p>
+        <BoxRow label="Account overview" active={false} instant={instant} />
+        <BoxRow
+          label="Campaigns"
+          note="Ads and marketing messages"
+          active={goal}
+          instant={instant}
+        />
+        <motion.div
+          initial={false}
+          animate={{ height: goal ? 0 : "auto", opacity: goal ? 0 : 1 }}
+          transition={{ duration: instant ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="overflow-hidden"
+          aria-hidden={goal}
+        >
+          <div className="rounded-md border border-[#C6E3BE] bg-[#C6E3BE]/10 px-2.5 py-2">
+            <p className="font-display text-[0.8125rem] font-semibold leading-snug text-[#E7E4DC]">
+              Marketing messages
+            </p>
+          </div>
+        </motion.div>
+        <BoxRow
+          label="Ads reporting"
+          note="Ads and marketing message metrics"
+          active={goal}
+          instant={instant}
+        />
+        <BoxRow
+          label="Audiences"
+          note="Ads audience and marketing messages subscriber base"
+          active={goal}
+          instant={instant}
+        />
       </div>
-      <figcaption className="mt-3 text-[0.9375rem] leading-snug text-text-secondary">
-        {COPY[phase]}
-      </figcaption>
     </figure>
   );
 }
 
+function HeldPanel({ phase, instant }: { phase: Phase; instant: boolean }) {
+  return (
+    <div className="grid">
+      {(["problem", "goal"] as const).map((item) => {
+        const on = phase === item;
+        return (
+          <div
+            key={item}
+            className={`col-start-1 row-start-1 ${
+              on ? "opacity-100" : "pointer-events-none opacity-0"
+            } ${instant ? "" : "transition-opacity duration-300"}`}
+            aria-hidden={!on}
+          >
+            <Panel phase={item} instant />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join("");
   if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
   return "";
 }
-
-const LOCK_QUERY = "(min-width: 1024px) and (min-height: 680px)";
 
 type Step = { label: string; phase: Phase; bodies: ReactNode[] };
 
@@ -208,114 +150,118 @@ function stepsFrom(children: ReactNode): Step[] {
     const inner = Children.toArray(block.props.children).filter((part) =>
       isValidElement(part),
     ) as ReactElement<{ children?: ReactNode }>[];
-    if (inner.length < 2) continue;
-    const label = textOf(inner[0]).trim();
-    const phase: Phase = label === "The goal" ? "goal" : "problem";
-    const bodies = inner.slice(1);
-    if (bodies.length) steps.push({ label, phase, bodies });
+    if (inner.length >= 2) {
+      const label = textOf(inner[0]).trim();
+      const phase: Phase = label === "The goal" ? "goal" : "problem";
+      const bodies = inner.slice(1);
+      if (bodies.length) steps.push({ label, phase, bodies });
+      continue;
+    }
+
+    steps.push({ label: "", phase: "problem", bodies: [block] });
   }
 
   return steps;
 }
 
-function StepLabel({ label }: { label: string }) {
-  return (
-    <p className="mb-5 font-display text-[1.75rem] font-bold leading-none tracking-[-0.02em] text-text">
-      {label}
-    </p>
-  );
-}
-
 function StepCopy({ step }: { step: Step }) {
   return (
     <div>
-      <StepLabel label={step.label} />
+      {step.label ? (
+        <h3 className="mb-4 mt-0 font-display text-[1.25rem] font-semibold tracking-[-0.01em] text-text">
+          {step.label}
+        </h3>
+      ) : null}
       <div className="space-y-5">{step.bodies}</div>
-    </div>
-  );
-}
-
-function Flow({ steps }: { steps: Step[] }) {
-  return (
-    <div className="space-y-16">
-      {steps.map((step) => (
-        <div
-          key={step.label}
-          className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start lg:gap-x-14"
-        >
-          <div>
-            <StepLabel label={step.label} />
-            <div className="space-y-5">{step.bodies}</div>
-          </div>
-          <div className="mt-8 lg:mt-0">
-            <Panel phase={step.phase} instant />
-          </div>
-        </div>
-      ))}
     </div>
   );
 }
 
 export function AdsNavMove({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
-  const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const steps = stepsFrom(children);
-  const [locked, setLocked] = useState(false);
-  const [index, setIndex] = useState(0);
+  const [phase, setPhase] = useState<Phase>("problem");
+  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
 
-  useLayoutEffect(() => {
-    const media = window.matchMedia(LOCK_QUERY);
-    const update = () => setLocked(media.matches && !reduce);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+  useEffect(() => {
+    const node = stageRef.current;
+    if (!node || reduce) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setPlaying(entry.isIntersecting),
+      { threshold: 0.45 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, [reduce]);
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!locked || !track) return;
-
-    let raf = 0;
-    const update = () => {
-      const scrollInto = -track.getBoundingClientRect().top;
-      const segment = track.offsetHeight / (steps.length + 1);
-      let next = Math.floor(scrollInto / segment);
-      next = Math.max(0, Math.min(steps.length - 1, next));
-      setIndex(next);
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [locked, steps.length]);
-
-  if (!locked) return <Flow steps={steps} />;
-
-  const step = steps[index] ?? steps[0];
+    if (!playing || paused || reduce) return;
+    const id = window.setInterval(() => {
+      setPhase((current) => (current === "problem" ? "goal" : "problem"));
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, [playing, paused, reduce]);
 
   return (
-    <div ref={trackRef} className="relative" style={{ height: `${(steps.length + 1) * 100}vh` }}>
-      <div className="sticky top-0 flex h-[100svh] items-center">
-        <div className="grid w-full grid-cols-[minmax(0,1fr)_17.5rem] items-center gap-x-16 pt-16">
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    <div className="my-10">
+      <div
+        ref={stageRef}
+        className="overflow-hidden rounded-[28px] bg-[#2C332C] px-5 py-7 sm:px-8 sm:py-9 lg:px-10"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocusCapture={() => setPaused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+        }}
+      >
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:gap-12">
+          <div className="max-w-[16rem]">
+            <p className="font-display text-[clamp(1.25rem,1.7vw,1.5rem)] font-semibold leading-[1.35] tracking-[-0.02em] text-[#C8C8C2]">
+              Marketing messages <LineMark>integrate into ads</LineMark>.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Problem and goal">
+              {(["problem", "goal"] as const).map((item) => {
+                const selected = phase === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    role="tab"
+                    id={`ads-nav-${item}`}
+                    aria-selected={selected}
+                    aria-controls="ads-nav-panel"
+                    className={`rounded-full border px-3 py-1 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.14em] ${
+                      selected
+                        ? "border-[#C6E3BE] bg-[#C6E3BE] text-[#1F261F]"
+                        : "border-[#C6E3BE]/40 text-[#C8C8C2] hover:border-[#C6E3BE]"
+                    }`}
+                    onClick={() => {
+                      setPaused(true);
+                      setPhase(item);
+                    }}
+                  >
+                    {item === "problem" ? "Problem" : "Goal"}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div
+            id="ads-nav-panel"
+            role="tabpanel"
+            aria-labelledby={`ads-nav-${phase}`}
+            className="w-full max-w-[22rem] justify-self-center lg:justify-self-end"
           >
-            <StepCopy step={step} />
-          </motion.div>
-          <Panel phase={step.phase} instant={!!reduce} />
+            <HeldPanel phase={phase} instant={!!reduce} />
+          </div>
         </div>
+      </div>
+      <div className="mt-10 space-y-10">
+        {steps.map((step) => (
+          <StepCopy key={step.label} step={step} />
+        ))}
       </div>
     </div>
   );

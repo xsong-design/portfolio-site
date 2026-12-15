@@ -26,14 +26,14 @@ const openings: Record<
     line: (
       <>
         Helping businesses reach <LineMark>new customers</LineMark> and follow up with{" "}
-        <LineMark>existing ones</LineMark>. <LineMark>One strategy</LineMark> and{" "}
+        <LineMark>existing ones</LineMark>. <LineMark>Two strategies</LineMark> and{" "}
         <LineMark>one budget</LineMark>.
       </>
     ),
     cells: [
       {
         kicker: "Problem",
-        text: "Marketing messages lived in their own Ads Manager tab, with no shared budget. Advertisers had to learn a second workflow, and many never found the strategy.",
+        text: "The person creating a campaign is often not the person who turned marketing messages on. They still work in the ads flow they already know, so the change is easy to miss.",
       },
       {
         kicker: "Solution",
@@ -41,11 +41,11 @@ const openings: Record<
       },
       {
         kicker: "Role",
-        text: "Senior designer on the end-to-end with a design lead. I later led budget comprehension and reporting.",
+        text: "Senior designer on the end-to-end with a design lead. I focused on creation and performance. Budget comprehension and reporting was the work that followed.",
       },
       {
         kicker: "Impact",
-        text: "The brief hypothesized about $3.5 billion in incremental revenue by 2030.",
+        text: "Liquidity enables a new strategy, marketing messages, to run with traditional ads. The brief hypothesized about $3.5 billion in incremental revenue by 2030.",
       },
     ],
   },

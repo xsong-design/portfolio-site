@@ -256,6 +256,10 @@
   margin-top: 0.65rem;
 }
 
+.resume-case-password {
+  display: none;
+}
+
 @utility text-vertical {
   writing-mode: vertical-rl;
   text-orientation: mixed;
@@ -291,6 +295,10 @@
     color: #1a1a1a;
     zoom: 0.88;
     overflow: visible;
+  }
+
+  .resume-case-password {
+    display: block !important;
   }
 
   .resume-grid {

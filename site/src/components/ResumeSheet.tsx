@@ -227,6 +227,9 @@ export default function ResumeSheet() {
                   songxiao16@gmail.com
                 </a>
               </p>
+              <p className="resume-case-password">
+                Case studies open with <Mark>snowbird</Mark>
+              </p>
               <span className="resume-corner" aria-hidden="true" />
             </div>
           </section>

@@ -15,7 +15,7 @@ export const projects: Project[] = [
     subtitle:
       "Integrating marketing messages into Ads Manager and ads creation, so more strategies can run on one budget",
     description:
-      "I was a senior designer on the end-to-end with a Design Lead, then led budget comprehension and reporting after testing showed advertisers did not understand a shared, optimized budget.",
+      "Senior designer on the end-to-end with a design lead, focused on creation and performance, then budget comprehension and reporting.",
     company: "Meta",
     year: "2022–2024",
     imageText: ["Marketing", "Message", "Liquidity"],
@@ -34,7 +34,6 @@ export const projects: Project[] = [
       value: "$3.5B",
       label: "incremental revenue hypothesized by 2030",
     },
-    premiere: "2026-12-15T06:00:00-08:00",
   },
   {
     slug: "driver-tipping-walmart",

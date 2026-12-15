@@ -2,34 +2,81 @@
 
 import { useEffect, useState } from "react";
 
-const examples = [
+type Media = "image" | "video" | "carousel" | "products" | "offer";
+
+const examples: { id: string; body: string; actions: string[]; media: Media }[] = [
   {
-    id: "Coupon",
-    title: "Our Winter Sale is on!",
-    body: "Shop now through the end of December and use code WINTER25 to get 30% off your entire order.",
-    action: "Copy code",
+    id: "Single image",
+    body: "Introducing a new face lotion, made to hydrate dry skin.",
+    actions: ["Shop now"],
+    media: "image",
   },
   {
-    id: "Seasonal offer",
-    title: "Our Summer Sale is on!",
-    body: "Shop now through the end of August and use code 25OFF to get 25% off of all merchandise.",
-    action: "Shop now",
+    id: "Single video",
+    body: "The same lotion, shown in a short video.",
+    actions: ["Shop now"],
+    media: "video",
   },
   {
-    id: "Thank-you",
-    title: null,
-    body: "As a thank you for your last order, please enjoy 15% off your next order. Use code loyal15 at checkout.",
-    action: "Shop now",
+    id: "Carousel",
+    body: "A sale, told across a few cards. Friday through Monday.",
+    actions: ["Buy now"],
+    media: "carousel",
   },
   {
-    id: "Cart reminder",
-    title: null,
-    body: "You left items in your cart! Don't worry, we saved them. Checkout now below.",
-    action: "Checkout",
+    id: "Product messages",
+    body: "Self care bundle. A few products for someone who just signed up.",
+    actions: ["View items"],
+    media: "products",
+  },
+  {
+    id: "Offers",
+    body: "Buy 1 get 1 free. A code they can copy.",
+    actions: ["Copy offer code", "Shop now"],
+    media: "offer",
   },
 ];
 
 const HOLD_MS = 5200;
+
+function Block({ className = "" }: { className?: string }) {
+  return <span className={`block rounded-sm bg-[#D7E4D4] ${className}`} aria-hidden />;
+}
+
+function Media({ kind }: { kind: Media }) {
+  if (kind === "video") {
+    return (
+      <span className="relative mb-2 block h-24 rounded-sm bg-[#D7E4D4]" aria-hidden>
+        <span className="absolute left-1/2 top-1/2 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90">
+          <span className="ml-0.5 border-y-[6px] border-l-[9px] border-y-transparent border-l-[#075E54]" />
+        </span>
+      </span>
+    );
+  }
+  if (kind === "carousel") {
+    return (
+      <span className="mb-2 grid grid-cols-2 gap-1" aria-hidden>
+        <Block className="h-20" />
+        <Block className="h-20 bg-[#C5D6C2]" />
+      </span>
+    );
+  }
+  if (kind === "products") {
+    return (
+      <span className="mb-2 block" aria-hidden>
+        <Block className="h-16" />
+        <span className="mt-2 block text-[0.75rem] font-semibold leading-tight text-[#111B21]">
+          Self care bundle
+        </span>
+        <span className="mt-0.5 block text-[0.65rem] text-[#667781]">8 items</span>
+      </span>
+    );
+  }
+  if (kind === "offer") {
+    return <Block className="mb-2 h-16" />;
+  }
+  return <Block className="mb-2 h-24" />;
+}
 
 export function MessageExamples() {
   const [index, setIndex] = useState(0);
@@ -56,25 +103,20 @@ export function MessageExamples() {
 
   return (
     <section className="my-16">
-      <h3 className="font-display text-[1.25rem] font-semibold tracking-[-0.01em] text-text">
-        What is a marketing message?
-      </h3>
-      <div className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-x-16">
+      <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-x-16">
         <div>
-          <p className="text-[1.0625rem] leading-[1.85] text-text-secondary mb-5">
-            A marketing message is not an ad. It requires consent, and it
-            goes only to subscribers the business already has. An ad goes to
-            an audience Meta assembles from parameters the business sets. The
-            first version of this ran on WhatsApp.
+          <p className="mb-5 text-[1.0625rem] leading-[1.85] text-text-secondary">
+            A marketing message needs consent, and the business sends it in
+            the WhatsApp thread, next to its other conversations. The first
+            version ran on WhatsApp.
           </p>
           <p className="text-[1.0625rem] leading-[1.85] text-text-secondary">
-            The message stays in that WhatsApp thread, next to the business’s
-            other conversations, and the business sends it. An ad is fleeting,
-            and Meta places it in Feed, Stories, and the other placements.
+            An ad is fleeting, and Meta places it in Feed, Stories, and the
+            other placements.
           </p>
         </div>
         <figure
-          className="mx-auto w-full max-w-[26rem] lg:mx-auto"
+          className="mx-auto w-full max-w-[26rem]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -104,21 +146,20 @@ export function MessageExamples() {
                       i === index ? "z-10 opacity-100" : "opacity-0"
                     }`}
                   >
-                    <div className="max-w-[95%] rounded-lg rounded-tl-sm bg-white px-3 pb-1.5 pt-2 shadow-[0_1px_0.5px_rgba(0,0,0,0.13)]">
-                      {example.title ? (
-                        <p className="text-[0.8125rem] font-semibold leading-snug text-[#111B21]">
-                          {example.title}
-                        </p>
-                      ) : null}
-                      <p className="mt-1 text-[0.8125rem] leading-snug text-[#111B21]">
-                        {example.body}
-                      </p>
-                      <p className="mt-1 text-right text-[0.65rem] leading-none text-[#667781]">
-                        10:24
-                      </p>
+                    <div className="max-w-[95%] rounded-lg rounded-tl-sm bg-white px-2 pb-1.5 pt-2 shadow-[0_1px_0.5px_rgba(0,0,0,0.13)]">
+                      <Media kind={example.media} />
+                      <p className="text-[0.8125rem] leading-snug text-[#111B21]">{example.body}</p>
+                      <p className="mt-1 text-right text-[0.65rem] leading-none text-[#667781]">11:59</p>
                     </div>
-                    <div className="mt-1 flex max-w-[95%] items-center justify-center rounded-lg bg-white py-2.5 text-[0.8125rem] font-medium text-[#00A884] shadow-[0_1px_0.5px_rgba(0,0,0,0.13)]">
-                      {example.action}
+                    <div className="mt-1 max-w-[95%] overflow-hidden rounded-lg bg-white shadow-[0_1px_0.5px_rgba(0,0,0,0.13)]">
+                      {example.actions.map((action) => (
+                        <div
+                          key={action}
+                          className="border-t border-black/5 py-2.5 text-center text-[0.8125rem] font-medium text-[#00A884] first:border-t-0"
+                        >
+                          {action}
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
@@ -129,15 +170,13 @@ export function MessageExamples() {
             {examples.map((example, i) => (
               <span
                 key={example.id}
-                className={`h-px flex-1 ${
-                  i === index ? "bg-accent" : "bg-border"
-                }`}
+                className={`h-px flex-1 ${i === index ? "bg-accent" : "bg-border"}`}
               />
             ))}
           </div>
           <figcaption className="mt-3 font-mono text-[0.5625rem] font-medium tracking-[0.12em] uppercase text-text-muted">
             {reduce
-              ? "Samples from Meta’s public templates. Coupon, seasonal offer, thank-you, cart reminder."
+              ? "Single image, single video, carousel, product messages, and offers."
               : `${current.id}. A business message in WhatsApp.`}
           </figcaption>
         </figure>

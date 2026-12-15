@@ -12,6 +12,8 @@ import { TippingExplore } from "@/components/TippingExplore";
 import { TippingCheckout } from "@/components/TippingCheckout";
 import { ShippedCheckout } from "@/components/ShippedCheckout";
 import { TippingAfter } from "@/components/TippingAfter";
+import { SprintFlow } from "@/components/SprintFlow";
+import { GuidanceRail, HandoffPair, InlineGuidance, ReportingBreakdown, ReportingOnboarding, ReportingSupport } from "@/components/LiquidityShipped";
 
 function Split({ children, flush, fit }: { children: ReactNode; flush?: boolean; fit?: boolean }) {
   const items = Children.toArray(children);
@@ -83,34 +85,6 @@ function Beat({ label, children }: { label: string; children: ReactNode }) {
       </p>
       {children}
     </div>
-  );
-}
-
-function StrategyPair() {
-  return (
-    <figure className="my-10">
-      <div className="grid grid-cols-1 sm:grid-cols-2 border border-border">
-        <div className="p-6 sm:p-8 border-b sm:border-b-0 sm:border-r border-border">
-          <p className="font-mono text-[0.5625rem] font-medium tracking-[0.15em] uppercase text-accent-text mb-3">
-            Ads
-          </p>
-          <p className="font-display text-[1.35rem] font-semibold tracking-[-0.02em] text-text leading-snug">
-            Reach new people
-          </p>
-        </div>
-        <div className="p-6 sm:p-8">
-          <p className="font-mono text-[0.5625rem] font-medium tracking-[0.15em] uppercase text-accent-text mb-3">
-            Marketing messages
-          </p>
-          <p className="font-display text-[1.35rem] font-semibold tracking-[-0.02em] text-text leading-snug">
-            Retain the people you already reached
-          </p>
-        </div>
-      </div>
-      <figcaption className="mt-3 font-mono text-[0.5625rem] font-medium tracking-[0.12em] uppercase text-text-muted">
-        New people vs people who already opted in
-      </figcaption>
-    </figure>
   );
 }
 
@@ -330,37 +304,116 @@ function TippingTried({ part = "all" }: { part?: "module" | "place" | "all" }) {
   );
 }
 
+function OnboardingSketch() {
+  return (
+    <div
+      className="relative h-32 overflow-hidden rounded-lg border border-[#C8C8C2]/25 bg-[#243024]"
+      role="img"
+      aria-label="A modal at the start of ad creation."
+    >
+      <div className="absolute inset-0 bg-[#1A1A1A]/45" aria-hidden />
+      <div className="absolute left-1/2 top-1/2 w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-md border border-[#C6E3BE]/45 bg-[#2C332C] px-2.5 py-2.5">
+        <p className="font-mono text-[0.5rem] font-medium uppercase tracking-[0.1em] text-[#E7E4DC]">Onboarding</p>
+        <span className="mt-2 block h-1 w-full rounded-sm bg-[#C8C8C2]/35" aria-hidden />
+        <span className="mt-1 block h-1 w-4/5 rounded-sm bg-[#C8C8C2]/25" aria-hidden />
+        <span className="mt-2.5 inline-block rounded-sm bg-[#C6E3BE] px-1.5 py-1 font-mono text-[0.45rem] font-medium uppercase tracking-[0.08em] text-[#243024]">
+          Continue
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function LevelSketch({ active }: { active: "campaign" | "adset" }) {
+  const crumbs = [
+    { id: "campaign", label: "Campaign" },
+    { id: "adset", label: "Ad set" },
+    { id: "ad", label: "Ad" },
+  ] as const;
+  const where = active === "campaign" ? "Campaign" : "Ad set";
+
+  return (
+    <div
+      className="flex h-32 flex-col rounded-lg border border-[#C8C8C2]/25 bg-[#243024] px-3 py-3"
+      role="img"
+      aria-label={`Breadcrumb. ${where} is the current step. The guidance note spans the trail.`}
+    >
+      <div className="grid grid-cols-3 gap-1.5">
+        {crumbs.map((crumb) => {
+          const on = crumb.id === active;
+          return (
+            <p
+              key={crumb.id}
+              className={`rounded-md px-1 py-1.5 text-center font-mono text-[0.5rem] font-medium uppercase leading-tight tracking-[0.06em] ${
+                on
+                  ? "bg-[#C6E3BE] text-[#243024]"
+                  : "border border-[#C8C8C2]/25 text-[#A8A8A0]"
+              }`}
+            >
+              {crumb.label}
+            </p>
+          );
+        })}
+      </div>
+      <div className="mt-3 rounded-md border border-[#C8C8C2]/35 px-2.5 py-2">
+        <span className="block h-1 w-full rounded-sm bg-[#C8C8C2]/40" aria-hidden />
+        <span className="mt-1 block h-1 w-4/5 rounded-sm bg-[#C8C8C2]/25" aria-hidden />
+      </div>
+    </div>
+  );
+}
+
 function ExploreOptions() {
   const options = [
-    { id: "01", label: "Manual split control" },
-    { id: "02", label: "L3 campaign onboarding" },
-    { id: "03", label: "L2 global banner" },
+    {
+      id: "01",
+      label: "Creation onboarding",
+      note: "Start of ad creation",
+      picked: false,
+      sketch: <OnboardingSketch />,
+    },
+    {
+      id: "02",
+      label: "L3 campaign card",
+      note: "No message controls",
+      picked: false,
+      sketch: <LevelSketch active="campaign" />,
+    },
+    {
+      id: "03",
+      label: "L2 ad set card",
+      note: "Where we moved forward",
+      picked: true,
+      sketch: <LevelSketch active="adset" />,
+    },
   ];
 
   return (
-    <figure className="my-10">
-      <div className="grid grid-cols-1 sm:grid-cols-3 border border-border">
-        {options.map((option, i) => (
+    <figure className="my-10 rounded-[28px] bg-[#2C332C] px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
+      <p className="max-w-[34rem] font-display text-[clamp(1.25rem,1.7vw,1.5rem)] font-semibold leading-[1.35] tracking-[-0.02em] text-[#C8C8C2]">
+        Three places the <LineMark>guidance</LineMark> could sit.
+      </p>
+      <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {options.map((option) => (
           <div
             key={option.id}
-            className={`p-6 sm:p-8 ${
-              i < options.length - 1
-                ? "border-b sm:border-b-0 sm:border-r border-border"
-                : ""
+            className={`rounded-xl border px-4 py-5 ${
+              option.picked ? "border-[#C6E3BE]/60 bg-[#C6E3BE]/10" : "border-white/10"
             }`}
           >
-            <p className="font-mono text-[0.5625rem] font-medium tracking-[0.15em] uppercase text-accent-text mb-3">
+            <p className="font-mono text-[0.5625rem] font-medium tracking-[0.15em] uppercase text-[#C6E3BE]">
               {option.id}
             </p>
-            <p className="font-display text-[1.125rem] font-semibold tracking-[-0.02em] text-text leading-snug">
+            <p className="mt-2 font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-[#E7E4DC] leading-snug">
               {option.label}
+            </p>
+            <div className="mt-4">{option.sketch}</div>
+            <p className="mt-3 font-mono text-[0.5625rem] font-medium tracking-[0.12em] uppercase text-[#A8A8A0]">
+              {option.note}
             </p>
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 font-mono text-[0.5625rem] font-medium tracking-[0.12em] uppercase text-text-muted">
-        Directions we did not ship
-      </figcaption>
     </figure>
   );
 }
@@ -516,16 +569,26 @@ function FigureSlot({
   caption,
   src,
   alt,
+  frame = "full",
 }: {
   title: string;
   caption?: string;
   src?: string;
   alt?: string;
+  frame?: "full" | "card";
 }) {
   return (
     <figure className="my-10">
       {src ? (
-        <img src={src} alt={alt ?? title} className="w-full border border-border" />
+        <img
+          src={src}
+          alt={alt ?? title}
+          className={
+            frame === "card"
+              ? "mx-auto w-full max-w-[22rem] border border-border"
+              : "w-full border border-border"
+          }
+        />
       ) : (
         <div className="flex aspect-[16/9] items-center justify-center border border-border bg-text/[0.03] px-6">
           <p className="font-mono text-[0.5625rem] font-medium tracking-[0.14em] uppercase text-text-muted text-center leading-relaxed">
@@ -543,7 +606,6 @@ function FigureSlot({
 }
 
 export const mdxComponents: MDXComponents = {
-  StrategyPair,
   SendPair,
   CompetitorTips,
   SparkParties,
@@ -570,6 +632,13 @@ export const mdxComponents: MDXComponents = {
   SectionDivider,
   MessageExamples,
   AdsNavMove,
+  SprintFlow,
+  GuidanceRail,
+  HandoffPair,
+  InlineGuidance,
+  ReportingOnboarding,
+  ReportingBreakdown,
+  ReportingSupport,
   LineMark,
   VisualStage,
   Chapter,
