@@ -135,18 +135,18 @@ const openings: Record<
     aside: <FulfillmentTimer />,
     line: (
       <>
-        One experience for <LineMark>grocery</LineMark> and the rest of Walmart. Stores fulfill{" "}
-        <LineMark>more of the order</LineMark>.
+        The <LineMark>grocery app</LineMark> and Walmart.com became{" "}
+        <LineMark>one storefront</LineMark>.
       </>
     ),
     cells: [
       {
         kicker: "Problem",
-        text: "Grocery and the rest of Walmart’s online shop lived in two apps. A shopper could not move through both in one trip.",
+        text: "The grocery app showed about 120,000 store items. The rest of the online catalog stayed in the Walmart.com app.",
       },
       {
         kicker: "Solution",
-        text: "Project Glass joined the two apps into one end-to-end experience. The store became a fulfillment hub for a wider catalog, so Walmart could compete with Amazon.",
+        text: "Project Glass merged the orange grocery app and the blue Walmart.com app into one storefront, so Walmart could compete with Amazon. Shoppers could mix shipping, pickup, and delivery in one cart.",
       },
       {
         kicker: "Role",
@@ -154,7 +154,7 @@ const openings: Record<
       },
       {
         kicker: "Impact",
-        text: "The aim was more inventory in one experience, fulfilled from the store.",
+        text: "One search could show about 420 million online products beside about 120,000 store items. A choice of 30-minute store delivery, curbside pickup, or two-day shipping filtered that list.",
       },
     ],
   },
