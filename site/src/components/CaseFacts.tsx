@@ -129,14 +129,13 @@ const openings: Record<
     ],
     line: (
       <>
-        Without <LineMark>where a shopper lived</LineMark>, the full inventory could not show what was{" "}
-        <LineMark>relevant</LineMark>.
+        Without <LineMark>where a shopper lived</LineMark>, <LineMark>shipping dates</LineMark> and store inventory could not be accurate.
       </>
     ),
     cells: [
       {
         kicker: "Problem",
-        text: "Project Glass put the full inventory in one app. Without knowing where a shopper lived, there was no accurate way to show what was relevant to them.",
+        text: "Project Glass put the full inventory in one app. Without knowing where a shopper lived, there was no accurate way to show shipping dates, or which items a store could pick up and deliver.",
       },
       {
         kicker: "Solution",
